@@ -945,6 +945,62 @@
   outline-offset: 2px;
 }
 
+/* ---- Success ------------------------------------------------------------------------------ */
+
+.ew-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ew-space-5);
+  padding-block: var(--ew-space-4);
+  text-align: center;
+}
+
+.ew-success-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  color: var(--ew-accent);
+  background: var(--ew-accent-tint);
+  border-radius: 50%;
+}
+
+.ew-success-icon svg {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ew-success > .ew-question {
+  max-width: 26ch;
+  font-size: 1.25rem;
+  text-wrap: balance;
+}
+
+.ew-success > .ew-price-panel {
+  align-items: center;
+  align-self: stretch;
+}
+
+.ew-success .ew-price {
+  justify-content: center;
+}
+
+.ew-price-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ew-text-muted);
+}
+
+.ew-success > .ew-actions {
+  justify-content: center;
+}
+
 /* ---- Small screens ----------------------------------------------------------------- */
 
 @media (max-width: 480px) {
@@ -964,6 +1020,10 @@
 
   .ew-actions {
     flex-direction: column;
+  }
+
+  .ew-success > .ew-actions {
+    align-self: stretch;
   }
 
   .ew-price-panel {
