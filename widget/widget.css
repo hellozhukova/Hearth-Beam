@@ -672,6 +672,110 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* ---- Result ------------------------------------------------------------------------------ */
+
+.ew-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ew-space-5);
+}
+
+.ew-price-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ew-space-1);
+  padding: var(--ew-space-5);
+  background: var(--ew-bg);
+  border-radius: calc(var(--ew-radius) * 0.75);
+}
+
+.ew-price {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--ew-space-2);
+  font-size: clamp(1.625rem, 1rem + 3vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ew-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.ew-price > span {
+  white-space: nowrap;
+}
+
+.ew-summary {
+  display: flex;
+  flex-direction: column;
+}
+
+.ew-summary-row {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: var(--ew-space-3);
+  align-items: center;
+  padding-block: var(--ew-space-1);
+  border-bottom: 1px solid var(--ew-border);
+}
+
+.ew-summary-term {
+  font-size: 0.875rem;
+  color: var(--ew-text-muted);
+}
+
+.ew-summary-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ew-space-3);
+  min-width: 0;
+  font-weight: 600;
+}
+
+.ew-summary-value > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ew-edit {
+  flex-shrink: 0;
+  min-width: 44px;
+  min-height: 44px;
+  margin-right: calc(-1 * var(--ew-space-2));
+  padding: 0 var(--ew-space-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ew-accent);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: calc(var(--ew-radius) * 0.5);
+  text-underline-offset: 3px;
+}
+
+.ew-edit:hover {
+  color: var(--ew-accent-hover);
+  text-decoration: underline;
+}
+
+.ew-edit:focus-visible {
+  outline: 2px solid var(--ew-accent);
+  outline-offset: 0;
+}
+
+.ew-disclaimer {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ew-text-muted);
+}
+
+.ew-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ew-space-3);
+}
+
 /* ---- Small screens ----------------------------------------------------------------- */
 
 @media (max-width: 480px) {
@@ -684,8 +788,21 @@
     flex-direction: column-reverse;
   }
 
-  .ew-footer .ew-btn {
+  .ew-footer .ew-btn,
+  .ew-actions .ew-btn {
     width: 100%;
+  }
+
+  .ew-actions {
+    flex-direction: column;
+  }
+
+  .ew-price-panel {
+    padding: var(--ew-space-4);
+  }
+
+  .ew-summary-row {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
   }
 
   .ew-options {
