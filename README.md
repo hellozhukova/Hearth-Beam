@@ -79,9 +79,26 @@ The staff portal uses **Supabase Auth** (email/password) loaded from a CDN.
 │   ├── images/           Placeholder JPGs + IMAGES.md (sizes and AI prompts)
 │   └── icons/            favicon.svg, logo.svg
 ├── portal/               login.html, dashboard.html, leads.html
+├── widget/
+│   ├── widget.css        Estimate widget styles (standalone, ew- prefix, own tokens)
+│   ├── widget.js         Estimate widget logic (empty for now)
+│   └── playground.html   Development page that shows every widget screen
 └── supabase/
     └── schema.sql        leads table + Row Level Security policies
 ```
+
+## Estimate widget
+
+A standalone estimate widget for service-business websites: a visitor answers a few questions,
+sees a ballpark price range and leaves their contact details, which become a lead. Hearth & Beam
+is its first host, in the `#estimate` section of the home page.
+
+- All widget code lives in [`widget/`](widget/). `widget.css` doesn't depend on any site
+  stylesheet: every class has the `ew-` prefix, and colors, radius, spacing and font come from
+  custom properties on the `.ew` root, so another site can restyle it by changing tokens only.
+- [`widget/playground.html`](widget/playground.html) is a development page that shows every
+  screen one below another. It isn't linked from the site; open
+  <http://localhost:8000/widget/playground.html> while the local server is running.
 
 ## Run locally
 
