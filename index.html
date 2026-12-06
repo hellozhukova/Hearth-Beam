@@ -510,7 +510,39 @@
       <div class="container">
         <h2 id="estimate-title">Get your estimate</h2>
         <p class="estimate__intro">Tell us a little about your project and get a ballpark price range in a couple of minutes.</p>
-        <div id="estimate-widget"><!-- Estimate widget goes here --></div>
+        <div id="estimate-widget">
+          <div class="ew">
+            <header class="ew-header">
+              <h2 class="ew-title">Estimate your project</h2>
+              <p class="ew-subtitle">Answer five quick questions to get a ballpark price range.</p>
+            </header>
+
+            <div class="ew-progress">
+              <div class="ew-progress-meta">
+                <p class="ew-progress-label">Step 1 of 5</p>
+                <p class="ew-progress-step">Service</p>
+              </div>
+              <div class="ew-progress-track" role="progressbar" aria-label="Estimate progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" aria-valuetext="Step 1 of 5">
+                <span class="ew-progress-bar" style="width: 20%"></span>
+              </div>
+            </div>
+
+            <div class="ew-body">
+              <p class="ew-placeholder">Step content goes here</p>
+            </div>
+
+            <footer class="ew-footer">
+              <button class="ew-btn ew-btn-secondary" type="button" disabled>
+                <svg class="ew-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+                Back
+              </button>
+              <button class="ew-btn ew-btn-primary" type="button">
+                Next
+                <svg class="ew-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </button>
+            </footer>
+          </div>
+        </div>
       </div>
     </section>
 

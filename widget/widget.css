@@ -244,6 +244,23 @@
   border-top: 1px solid var(--ew-border);
 }
 
+/* ---- Small screens ----------------------------------------------------------------- */
+
+@media (max-width: 480px) {
+  .ew {
+    padding: var(--ew-space-5) var(--ew-space-4);
+  }
+
+  /* HTML order stays Back → Next; Next is shown on top. */
+  .ew-footer {
+    flex-direction: column-reverse;
+  }
+
+  .ew-footer .ew-btn {
+    width: 100%;
+  }
+}
+
 /* ---- Motion -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {

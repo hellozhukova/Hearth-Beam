@@ -31,7 +31,7 @@ The staff portal uses **Supabase Auth** (email/password) loaded from a CDN.
 
 | Page | What's on it |
 |---|---|
-| [`index.html`](index.html) | Hero, services overview, 4-step process, before/after featured projects, stats strip, testimonial, FAQ accordion, `#estimate` section (empty widget container), CTA band |
+| [`index.html`](index.html) | Hero, services overview, 4-step process, before/after featured projects, stats strip, testimonial, FAQ accordion, `#estimate` section with the estimate widget, CTA band |
 | [`services.html`](services.html) | A detailed block per service: what's included, phased timeline, starting price, image |
 | [`projects.html`](projects.html) | Filterable gallery (kitchen / bathroom / basement / addition) with a keyboard-friendly lightbox. Supports deep links like `projects.html?category=bathroom` |
 | [`contact.html`](contact.html) | Contact details, opening hours, illustrated map placeholder, static contact form |
@@ -173,9 +173,9 @@ real image, drop it in with the same filename.
 
 ## Planned
 
-- **Estimate widget.** `index.html` has an empty `<div id="estimate-widget">` inside the
-  `#estimate` section, ready for an interactive estimate calculator. Its dashed placeholder
-  frame (`#estimate-widget:empty` in `css/pages.css`) disappears automatically once it has content.
+- **Estimate widget logic.** Every screen exists as static HTML and CSS (see
+  [Estimate widget](#estimate-widget)). Step switching, price calculation and sending leads
+  come next, in `widget/widget.js`.
 - **Connect leads to Supabase.** Replace the mock data source in `js/portal/leads.js` and
   `js/portal/dashboard.js` (the `fetchLeads()` function) with:
 
