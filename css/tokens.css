@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Hearth & Beam: design tokens
+   Every color, size, radius, shadow and timing used on the site lives here.
+   ========================================================================== */
+
+:root {
+  /* ---- Color: "Clay & Linen" ------------------------------------------ */
+  --color-ink: #2a211c;          /* espresso: body text, headings        */
+  --color-ink-soft: #5e5047;     /* secondary text (≈7:1 on linen)        */
+  --color-linen: #f6f0e6;        /* page background                       */
+  --color-paper: #fffcf7;        /* cards, raised surfaces                */
+  --color-sand: #e8dccb;         /* borders, alternate sections           */
+  --color-sand-deep: #d9c8b1;    /* stronger borders, placeholders        */
+  --color-clay: #a64b2a;         /* primary: buttons, links (AA)          */
+  --color-clay-deep: #86391e;    /* hover / active                        */
+  --color-clay-tint: #f3e1d6;    /* soft clay backgrounds                 */
+  --color-sage: #5f6f52;         /* secondary accent: icons, tags         */
+  --color-sage-tint: #e4e8dc;
+  --color-brass: #c8963e;        /* decorative only: stars, line art      */
+  --color-walnut: #231b16;       /* dark bands, footer                    */
+  --color-walnut-soft: #3a2e27;
+  --color-on-dark: #f6f0e6;      /* text on walnut                        */
+  --color-on-dark-soft: #cdbfae; /* secondary text on walnut (≈9:1)       */
+
+  --color-text: var(--color-ink);
+  --color-text-muted: var(--color-ink-soft);
+  --color-bg: var(--color-linen);
+  --color-surface: var(--color-paper);
+  --color-border: var(--color-sand);
+  --color-accent: var(--color-clay);
+  --color-accent-hover: var(--color-clay-deep);
+  --color-focus: var(--color-clay);
+
+  /* ---- Typography ------------------------------------------------------ */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Fluid type scale (≈1.2 on mobile → ≈1.333 on desktop) */
+  --step--2: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
+  --step--1: clamp(0.84rem, 0.81rem + 0.15vw, 0.92rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.11rem + 0.42vw, 1.45rem);
+  --step-2: clamp(1.44rem, 1.29rem + 0.74vw, 1.9rem);
+  --step-3: clamp(1.73rem, 1.49rem + 1.2vw, 2.55rem);
+  --step-4: clamp(2.07rem, 1.69rem + 1.9vw, 3.4rem);
+  --step-5: clamp(2.49rem, 1.9rem + 2.95vw, 4.5rem);
+  --step-6: clamp(2.85rem, 1.95rem + 4.5vw, 5.6rem);
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.25;
+  --leading-body: 1.65;
+  --tracking-tight: -0.02em;
+  --tracking-wide: 0.14em;
+
+  /* ---- Spacing ----------------------------------------------------------- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-section: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+
+  --container: 76rem;
+  --container-narrow: 46rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --header-h: 4.75rem;
+
+  /* ---- Radii ------------------------------------------------------------- */
+  --radius-xs: 4px;
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 22px;
+  --radius-xl: 36px;
+  --radius-pill: 999px;
+  --radius-arch: 999px 999px var(--radius-m) var(--radius-m);
+
+  /* ---- Shadows (warm-tinted) ----------------------------------------------- */
+  --shadow-xs: 0 1px 2px rgb(42 33 28 / 0.06);
+  --shadow-s: 0 1px 2px rgb(42 33 28 / 0.05), 0 3px 8px rgb(42 33 28 / 0.06);
+  --shadow-m: 0 4px 12px rgb(42 33 28 / 0.06), 0 14px 32px rgb(42 33 28 / 0.08);
+  --shadow-l: 0 12px 24px rgb(42 33 28 / 0.08), 0 32px 64px rgb(42 33 28 / 0.12);
+
+  /* ---- Motion ------------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur: 320ms;
+  --dur-slow: 800ms;
+
+  /* ---- Layers -------------------------------------------------------------- */
+  --z-header: 50;
+  --z-menu: 60;
+  --z-grain: 70;
+  --z-dialog: 100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+    --dur-slow: 0ms;
+  }
+}
