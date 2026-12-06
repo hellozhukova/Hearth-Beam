@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 48" role="img" aria-labelledby="t">
+  <title id="t">Hearth &amp; Beam Renovation</title>
+  <g transform="translate(0 4)">
+    <rect x="4" y="7" width="32" height="3.5" rx="1.5" fill="#2a211c"/>
+    <path d="M10 34V22.5a10 10 0 0 1 20 0V34" fill="none" stroke="#2a211c" stroke-width="2.6"/>
+    <path d="M20 33c-3 0-4.8-2-4.8-4.5 0-2.4 1.8-3.8 2.6-6 .8 1.2 1.5 1.8 2.2 2-.2-2.2.6-4.1 2.4-5.6.2 2.6 2.9 4.3 2.9 7.8C25.3 30 23.3 33 20 33z" fill="#a64b2a"/>
+    <path d="M6 34.5h28" stroke="#2a211c" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <text x="50" y="27" font-family="Fraunces, Georgia, serif" font-size="22" fill="#2a211c">Hearth <tspan fill="#a64b2a" font-style="italic">&amp;</tspan> Beam</text>
+  <text x="51" y="42" font-family="'Instrument Sans', system-ui, sans-serif" font-size="8.5" font-weight="600" letter-spacing="2.4" fill="#5e5047">RENOVATION</text>
+</svg>
