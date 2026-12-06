@@ -173,6 +173,58 @@
                 </footer>
             </div>
         </section>
+
+        <!-- ==================== Step 2 · Size ==================== -->
+        <section class="playground-screen" aria-label="Step 2 · Size">
+            <p class="playground-label">Step 2 · Size</p>
+
+            <div class="ew">
+                <header class="ew-header">
+                    <h2 class="ew-title">Estimate your project</h2>
+                    <p class="ew-subtitle">Answer five quick questions to get a ballpark price range.</p>
+                </header>
+
+                <div class="ew-progress">
+                    <div class="ew-progress-meta">
+                        <p class="ew-progress-label">Step 2 of 5</p>
+                        <p class="ew-progress-step">Size</p>
+                    </div>
+                    <div class="ew-progress-track" role="progressbar" aria-label="Estimate progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-valuetext="Step 2 of 5">
+                        <span class="ew-progress-bar" style="width: 40%"></span>
+                    </div>
+                </div>
+
+                <div class="ew-body">
+                    <div class="ew-step">
+                        <div class="ew-step-head">
+                            <h3 class="ew-question" id="ew-size-question">How big is the space?</h3>
+                            <p class="ew-helper" id="ew-size-helper">A rough number is fine. A typical kitchen is 150 to 250 sq ft.</p>
+                        </div>
+
+                        <div class="ew-range">
+                            <label class="ew-range-label" for="ew-size">Approximate size</label>
+                            <output class="ew-range-value" for="ew-size">220 <span class="ew-range-unit">sq ft</span></output>
+                            <input class="ew-range-input" type="range" id="ew-size" name="ew-size" min="50" max="2000" step="10" value="220" aria-describedby="ew-size-helper" aria-valuetext="220 square feet" style="--ew-range-fill: 8.72%">
+                            <div class="ew-range-scale" aria-hidden="true">
+                                <span>50 sq ft</span>
+                                <span>2,000 sq ft</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="ew-footer">
+                    <button class="ew-btn ew-btn-secondary" type="button">
+                        <svg class="ew-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+                        Back
+                    </button>
+                    <button class="ew-btn ew-btn-primary" type="button">
+                        Next
+                        <svg class="ew-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                    </button>
+                </footer>
+            </div>
+        </section>
     </main>
 </body>
 </html>
