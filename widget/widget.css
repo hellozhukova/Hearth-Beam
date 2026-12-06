@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Estimate widget (ew)
+   Standalone: no site stylesheet, class or variable is used here.
+   Restyle the widget for another site by changing the tokens on .ew only.
+   ========================================================================== */
+
+/* ---- Theme tokens ------------------------------------------------------- */
+
+.ew {
+  /* Colors */
+  --ew-bg: #F6F0E6;
+  --ew-surface: #FFFCF7;
+  --ew-text: #2A211C;
+  --ew-text-muted: #5E5047;
+  --ew-border: #E8DCCB;
+  --ew-accent: #A64B2A;
+  --ew-accent-hover: #86391E;
+  --ew-accent-contrast: #FFFFFF;
+  --ew-error: #8E2E2B;
+
+  /* Shape and type */
+  --ew-radius: 16px;
+  --ew-font: 'Instrument Sans', system-ui, sans-serif;
+
+  /* Spacing */
+  --ew-space-1: 4px;
+  --ew-space-2: 8px;
+  --ew-space-3: 12px;
+  --ew-space-4: 16px;
+  --ew-space-5: 24px;
+  --ew-space-6: 32px;
+
+  box-sizing: border-box;
+  font-family: var(--ew-font);
+  color: var(--ew-text);
+}
+
+.ew *,
+.ew *::before,
+.ew *::after {
+  box-sizing: border-box;
+}
