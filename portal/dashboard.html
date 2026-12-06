@@ -32,6 +32,14 @@
       <header class="portal-topbar" data-portal-topbar></header>
 
       <main class="portal-content" id="main">
+        <div class="alert alert--error dash-error" data-dash-error role="alert" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/></svg>
+          <div>
+            <p><strong>Couldn't load leads.</strong> <span data-dash-error-text></span></p>
+            <button class="portal-btn portal-btn--ghost" type="button" data-dash-retry>Try again</button>
+          </div>
+        </div>
+
         <section class="welcome" aria-labelledby="welcome-title">
           <div>
             <p class="welcome__date" data-today></p>
@@ -101,7 +109,7 @@
                 </div>
               </div>
               <div class="card__body">
-                <ul class="pipeline" role="list" data-pipeline></ul>
+                <ul class="pipeline" role="list" data-pipeline><li class="list-placeholder">Loading…</li></ul>
               </div>
             </section>
 
@@ -113,16 +121,16 @@
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
                 </a>
               </div>
-              <ul class="mini-leads" role="list" data-latest-leads></ul>
+              <ul class="mini-leads" role="list" data-latest-leads><li class="list-placeholder">Loading…</li></ul>
             </section>
           </div>
 
           <section class="card" aria-labelledby="activity-title">
             <div class="card__head">
               <h2 class="card__title" id="activity-title">Recent activity</h2>
-              <span class="card__meta">Mock data</span>
+              <span class="card__meta">Website requests</span>
             </div>
-            <ol class="activity" role="list" data-activity></ol>
+            <ol class="activity" role="list" data-activity><li class="list-placeholder">Loading…</li></ol>
           </section>
         </div>
       </main>

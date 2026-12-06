@@ -1,4 +1,4 @@
-9<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="auth-pending">
 <head>
   <meta charset="utf-8">
@@ -58,7 +58,24 @@
 
         <p class="results-meta" data-leads-summary aria-live="polite"></p>
 
-        <div class="card" data-leads-table>
+        <div class="card state-card" data-leads-loading role="status">
+          <span class="spinner" aria-hidden="true"></span>
+          <p>Loading leads…</p>
+        </div>
+
+        <div class="card empty-state" data-leads-error role="alert" hidden>
+          <svg class="empty-state__art" viewBox="0 0 120 100" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M60 14 108 90H12z"/>
+              <path d="M60 42v22M60 76h.01"/>
+            </g>
+          </svg>
+          <h3>Couldn't load leads</h3>
+          <p data-error-text>Check your connection and try again.</p>
+          <button class="portal-btn portal-btn--ghost" type="button" data-retry>Try again</button>
+        </div>
+
+        <div class="card" data-leads-table hidden>
           <div class="table-wrap" role="region" aria-labelledby="leads-caption" tabindex="0">
             <table class="data-table">
               <caption id="leads-caption" class="visually-hidden">Leads</caption>
@@ -94,5 +111,10 @@
       </main>
     </div>
   </div>
+
+  <dialog class="lead-panel" data-lead-panel></dialog>
+  <!-- Toast is a popover so it shows above the open detail panel; the live region announces it. -->
+  <div class="portal-toast" data-toast popover="manual" aria-hidden="true"></div>
+  <p class="visually-hidden" data-status-live role="status"></p>
 </body>
 </html>

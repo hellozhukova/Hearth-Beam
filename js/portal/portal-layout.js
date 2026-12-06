@@ -24,12 +24,15 @@ export function displayNameFrom(email = '') {
   return first ? first[0].toUpperCase() + first.slice(1) : 'there';
 }
 
+const badgeMarkup = (count) =>
+  count ? `<span class="portal-nav__badge">${Number(count)}<span class="visually-hidden"> new</span></span>` : '';
+
 function sidebarMarkup(active, badges) {
   const links = NAV.map((item) => {
-    const badge = badges[item.id] ? `<span class="portal-nav__badge">${badges[item.id]}<span class="visually-hidden"> new</span></span>` : '';
+    const badge = badgeMarkup(badges[item.id]);
     return `
       <li>
-        <a class="portal-nav__link" href="${item.href}"${item.id === active ? ' aria-current="page"' : ''}>
+        <a class="portal-nav__link" href="${item.href}" data-nav="${item.id}"${item.id === active ? ' aria-current="page"' : ''}>
           ${icon(item.icon)}<span>${item.label}</span>${badge}
         </a>
       </li>`;
@@ -99,6 +102,14 @@ function initDrawer(sidebar, toggle) {
   desktop.addEventListener('change', (event) => {
     if (event.matches) setOpen(false);
   });
+}
+
+/** Update a sidebar count after data has loaded, e.g. setNavBadge('leads', 4). */
+export function setNavBadge(id, count) {
+  const link = document.querySelector(`.portal-nav__link[data-nav="${id}"]`);
+  if (!link) return;
+  link.querySelector('.portal-nav__badge')?.remove();
+  link.insertAdjacentHTML('beforeend', badgeMarkup(count));
 }
 
 /**
