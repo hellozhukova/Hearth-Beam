@@ -1,0 +1,114 @@
+{
+  "_comment": "Demo config for the playground. Fernhill Home Cleaning is a fictional business and every price below is made up. Shows a JSON config (loaded with the config attribute), another locale and currency, and a different set of questions.",
+  "id": "fernhill-cleaning",
+  "locale": "en-GB",
+  "currency": "GBP",
+
+  "text": {
+    "title": "Price your clean",
+    "subtitle": "Four questions, about a minute.",
+    "disclaimer": "Prices are a guide for a typical home. We confirm the exact price before your first clean.",
+    "getQuote": "Request this clean",
+    "formTitle": "Request your clean",
+    "formHelper": "Tell us how to reach you and we'll confirm a date and price within a day.",
+    "messagePlaceholder": "Pets, parking, keys, anything we should know.",
+    "consentLabel": "I agree to be contacted about my booking",
+    "submit": "Send booking request",
+    "successTitle": "Thanks! We'll confirm your clean within one working day.",
+    "successAction": "Price another clean"
+  },
+
+  "steps": [
+    {
+      "id": "clean",
+      "type": "single",
+      "label": "Type of clean",
+      "question": "What kind of clean do you need?",
+      "helper": "Not sure? Most homes start with a deep clean, then switch to regular visits.",
+      "options": [
+        {
+          "value": "regular",
+          "label": "Regular clean",
+          "description": "Dusting, floors, kitchen and bathrooms",
+          "icon": "<path d=\"M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z\"/><path d=\"M19 16c.3 1.5 1 2.2 2.5 2.5-1.5.3-2.2 1-2.5 2.5-.3-1.5-1-2.2-2.5-2.5 1.5-.3 2.2-1 2.5-2.5z\"/>"
+        },
+        {
+          "value": "deep",
+          "label": "Deep clean",
+          "description": "Top to bottom, inside cupboards and behind appliances",
+          "icon": "<path d=\"M5 9h14l-1.5 11h-11z\"/><path d=\"M8 9a4 4 0 0 1 8 0\"/><path d=\"M9 14h6\"/>"
+        },
+        {
+          "value": "tenancy",
+          "label": "End of tenancy",
+          "description": "Move-out clean to get your deposit back",
+          "icon": "<path d=\"M3 8 12 4l9 4v9l-9 4-9-4z\"/><path d=\"m3 8 9 4 9-4M12 12v9\"/>"
+        },
+        {
+          "value": "builders",
+          "label": "After builders",
+          "description": "Dust, paint spots and debris after works",
+          "icon": "<path d=\"M4 16a8 8 0 0 1 16 0\"/><path d=\"M3 16h18v3H3z\"/><path d=\"M10 8.5V5h4v3.5\"/>"
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "type": "range",
+      "label": "Home size",
+      "question": "How big is your home?",
+      "helper": "Check your floor plan or listing. A two-bedroom flat is usually 60 to 80 m².",
+      "inputLabel": "Floor area",
+      "min": 20,
+      "max": 300,
+      "step": 5,
+      "default": 75,
+      "unit": "m²",
+      "unitLong": "square metres"
+    },
+    {
+      "id": "frequency",
+      "type": "single-pills",
+      "label": "How often",
+      "question": "How often should we come?",
+      "helper": "Regular visits cost less per clean.",
+      "default": "one-off",
+      "options": [
+        { "value": "one-off", "label": "One-off", "meta": "single visit" },
+        { "value": "monthly", "label": "Monthly", "meta": "save 5%" },
+        { "value": "fortnightly", "label": "Fortnightly", "meta": "save 10%" },
+        { "value": "weekly", "label": "Weekly", "meta": "save 15%" }
+      ]
+    },
+    {
+      "id": "extras",
+      "type": "multi",
+      "label": "Add-ons",
+      "question": "Anything extra?",
+      "helper": "Optional. Skip this step if you don't need any.",
+      "options": [
+        { "value": "oven", "label": "Inside the oven", "description": "Racks, glass and trays" },
+        { "value": "fridge", "label": "Inside the fridge", "description": "Emptied, wiped and restocked" },
+        { "value": "windows", "label": "Interior windows", "description": "Glass, frames and sills" },
+        { "value": "ironing", "label": "Ironing", "description": "One hour of ironing" }
+      ]
+    }
+  ],
+
+  "pricing": {
+    "_comment": "FICTIONAL demo prices. total = (price per m² × size + add-ons) × frequency, shown as 0.9 to 1.15 × total, rounded to £5.",
+    "base": {
+      "step": "clean",
+      "per": "size",
+      "prices": { "regular": 1.7, "deep": 2.9, "tenancy": 3.4, "builders": 4.1 }
+    },
+    "addons": {
+      "extras": { "oven": 45, "fridge": 25, "windows": 35, "ironing": 22 }
+    },
+    "multipliers": {
+      "frequency": { "one-off": 1, "monthly": 0.95, "fortnightly": 0.9, "weekly": 0.85 }
+    },
+    "range": { "low": 0.9, "high": 1.15 },
+    "roundTo": 5
+  }
+}

@@ -12,6 +12,10 @@
  *
  *   document.querySelector('estimate-widget').config = { steps: [...], pricing: {...}, onSubmit };
  *
+ * With a JSON config, pass the submit function separately:
+ *
+ *   document.querySelector('estimate-widget').submitHandler = (lead) => fetch(...);
+ *
  * Events (bubble out of the element): ew:step, ew:result, ew:submit, ew:error.
  */
 
@@ -322,6 +326,7 @@ export class EstimateWidget extends HTMLElement {
   #els = {};
   #state = null;
   #announceTimer = 0;
+  #submitHandler = null;
 
   constructor() {
     super();
@@ -334,11 +339,13 @@ export class EstimateWidget extends HTMLElement {
   }
 
   connectedCallback() {
-    // A page may set .config before this module loads; re-apply it through the setter.
-    if (Object.hasOwn(this, 'config')) {
-      const value = this.config;
-      delete this.config;
-      this.config = value;
+    // A page may set properties before this module loads; re-apply them through the setters.
+    for (const prop of ['submitHandler', 'config']) {
+      if (Object.hasOwn(this, prop)) {
+        const value = this[prop];
+        delete this[prop];
+        this[prop] = value;
+      }
     }
     if (!this.#stylesReady) {
       applyStyles(this.shadowRoot).then(() => {
@@ -370,6 +377,18 @@ export class EstimateWidget extends HTMLElement {
     }
     this.#rendered = false;
     this.#render();
+  }
+
+  /**
+   * Submit function used when the config has no onSubmit or submitUrl, e.g.
+   * with a JSON config: (lead) => Promise. Reject to show the error message.
+   */
+  get submitHandler() {
+    return this.#submitHandler;
+  }
+
+  set submitHandler(fn) {
+    this.#submitHandler = typeof fn === 'function' ? fn : null;
   }
 
   /** Clear all answers and go back to the first step. */
@@ -984,7 +1003,8 @@ export class EstimateWidget extends HTMLElement {
 
   async #send() {
     const { form, lead } = this.#state;
-    const { text, onSubmit, submitTimeout } = this.#config;
+    const { text, submitTimeout } = this.#config;
+    const onSubmit = this.#config.onSubmit ?? this.#submitHandler;
     if (form.sending || !lead) return;
 
     // Honeypot filled in: most likely a bot. Look successful, send nothing.
@@ -1009,7 +1029,7 @@ export class EstimateWidget extends HTMLElement {
     this.#announce(text.sending);
 
     try {
-      if (!onSubmit) throw new Error('No onSubmit function or submitUrl in the config.');
+      if (!onSubmit) throw new Error('Nothing to send the lead with: add onSubmit or submitUrl to the config, or set element.submitHandler.');
       let timer;
       const timeout = new Promise((_, reject) => {
         timer = setTimeout(() => reject(new Error(`onSubmit did not finish within ${submitTimeout} ms`)), submitTimeout);

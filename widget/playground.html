@@ -8,60 +8,266 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap">
 
   <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      padding: 48px 16px;
+      padding: 40px 16px 64px;
       background: #EDEBE7;
       color: #2F2B27;
-      font-family: system-ui, sans-serif;
+      font: 15px/1.5 system-ui, sans-serif;
     }
 
     .playground {
-      max-width: 720px;
+      max-width: 1240px;
       margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
+      display: grid;
+      gap: 32px;
     }
 
-    .playground h1 {
-      margin: 0;
-      font-size: 1.25rem;
+    .intro {
+      max-width: 46rem;
     }
 
-    .playground p {
-      margin: 0;
+    .intro h1 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+    }
+
+    .intro p {
+      margin: 0 0 8px;
       color: #5F5851;
     }
 
-    /* The widget inherits its font from the page. */
+    code {
+      font-size: 0.875em;
+      padding: 0.1em 0.35em;
+      background: rgb(0 0 0 / 0.06);
+      border-radius: 4px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      align-items: center;
+      padding: 12px 16px;
+      background: #F7F6F3;
+      border: 1px solid #DAD6D0;
+      border-radius: 10px;
+    }
+
+    .controls label {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .controls input {
+      width: 18px;
+      height: 18px;
+      accent-color: #2F2B27;
+    }
+
+    .demos {
+      display: grid;
+      gap: 40px;
+      align-items: start;
+    }
+
+    @media (min-width: 1100px) {
+      .demos {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .demo {
+      display: grid;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .demo h2 {
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6B655E;
+    }
+
+    .demo p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: #6B655E;
+    }
+
+    /* Instance 1: Hearth & Beam. Default tokens; the font comes from this wrapper. */
     .demo-hearth {
       font-family: 'Instrument Sans', system-ui, sans-serif;
+    }
+
+    /* Instance 2: a different business, themed with tokens only. */
+    .demo-cleaning {
+      --ew-bg: #EDF5F3;
+      --ew-surface: #FFFFFF;
+      --ew-text: #15302B;
+      --ew-text-muted: #4A5F5A;
+      --ew-border: #D3E2DE;
+      --ew-accent: #0F766E;
+      --ew-accent-hover: #0B5A54;
+      --ew-accent-contrast: #FFFFFF;
+      --ew-error: #B42318;
+      --ew-radius: 8px;
+      font-family: 'Manrope', system-ui, sans-serif;
+    }
+
+    .log {
+      display: grid;
+      gap: 8px;
+    }
+
+    .log-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .log h2 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .log button {
+      min-height: 44px;
+      padding: 0 16px;
+      font: inherit;
+      background: #F7F6F3;
+      border: 1px solid #DAD6D0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .log ol {
+      max-height: 320px;
+      margin: 0;
+      padding: 12px 16px;
+      overflow: auto;
+      font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+      list-style: none;
+      background: #1F1B18;
+      color: #E9E4DE;
+      border-radius: 10px;
+    }
+
+    .log li {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .log li span {
+      color: #C9A27E;
+    }
+
+    .log li:empty::before,
+    .log ol:empty::before {
+      content: "Events will appear here as you use the widgets.";
+      color: #9C948C;
+    }
+
+    :focus-visible {
+      outline: 3px solid #2F2B27;
+      outline-offset: 2px;
     }
   </style>
 
   <script type="module">
-    import '../widget/estimate-widget.js';
+    import './estimate-widget.js';
     import hearthAndBeam from './configs/hearth-and-beam.js';
 
-    // Demo adapter: nothing is sent anywhere, the lead is only logged.
+    const failToggle = document.querySelector('#fail-next');
+
+    // Demo adapter: nothing is sent anywhere. The lead is logged to the console.
     const logLead = async (lead) => {
-      await new Promise((resolve) => setTimeout(resolve, 600));
-      console.log('[playground] lead', lead);
+      await new Promise((resolve) => setTimeout(resolve, 700));
+      if (failToggle.checked) {
+        failToggle.checked = false;
+        throw new Error('Simulated network error (playground toggle)');
+      }
+      console.log(`[playground] lead from ${lead.widget}`, lead);
     };
 
+    // 1. Config object from JS, with onSubmit inside it.
     document.querySelector('#demo-hearth').config = { ...hearthAndBeam, onSubmit: logLead };
+
+    // 2. Config from a JSON URL (the config attribute); the submit function is set separately.
+    document.querySelector('#demo-cleaning').submitHandler = logLead;
+
+    // Event log: what an analytics integration would listen to.
+    const list = document.querySelector('#event-log');
+    const summarize = (name, d) => {
+      if (name === 'ew:step') return d.screen === 'step' ? `step ${d.stepIndex + 1}/${d.totalSteps} "${d.step}"` : `screen "${d.screen}"`;
+      if (name === 'ew:result') return `${d.min}–${d.max} ${d.currency} ${JSON.stringify(d.answers)}`;
+      if (name === 'ew:submit') return `${d.lead.name} <${d.lead.email}> ${d.lead.estimate_min}–${d.lead.estimate_max}`;
+      if (name === 'ew:error') return `${d.type}: ${d.message}`;
+      return '';
+    };
+    for (const name of ['ew:step', 'ew:result', 'ew:submit', 'ew:error']) {
+      document.addEventListener(name, (event) => {
+        const item = document.createElement('li');
+        const time = new Date().toLocaleTimeString([], { hour12: false });
+        item.innerHTML = `<span>${time} ${event.target.id} ${name}</span> `;
+        item.append(summarize(name, event.detail));
+        list.prepend(item);
+        while (list.children.length > 60) list.lastElementChild.remove();
+      });
+    }
+    document.querySelector('#clear-log').addEventListener('click', () => list.replaceChildren());
   </script>
 </head>
 <body>
   <main class="playground">
-    <h1>Estimate widget playground</h1>
-    <p>A live <code>&lt;estimate-widget&gt;</code> with the Hearth &amp; Beam config. Submitting only logs the lead to the browser console.</p>
+    <div class="intro">
+      <h1>Estimate widget playground</h1>
+      <p>Two live <code>&lt;estimate-widget&gt;</code> elements: the same component with two different configs and themes. Submitting only logs the lead to the browser console; nothing is sent.</p>
+      <p>Setup, config reference and events: <code>widget/README.md</code>.</p>
+    </div>
 
-    <estimate-widget class="demo-hearth" id="demo-hearth"></estimate-widget>
+    <div class="controls">
+      <label><input type="checkbox" id="fail-next"> Make the next submit fail (to see the error and retry)</label>
+    </div>
+
+    <div class="demos">
+      <section class="demo" aria-labelledby="demo-hearth-title">
+        <h2 id="demo-hearth-title">Hearth &amp; Beam Renovation</h2>
+        <p>JS config (<code>configs/hearth-and-beam.js</code>), default theme, USD.</p>
+        <estimate-widget class="demo-hearth" id="demo-hearth"></estimate-widget>
+      </section>
+
+      <section class="demo" aria-labelledby="demo-cleaning-title">
+        <h2 id="demo-cleaning-title">Fernhill Home Cleaning (fictional)</h2>
+        <p>JSON config (<code>config="configs/fernhill-cleaning.json"</code>), themed with tokens, GBP.</p>
+        <estimate-widget class="demo-cleaning" id="demo-cleaning" config="configs/fernhill-cleaning.json"></estimate-widget>
+      </section>
+    </div>
+
+    <section class="log" aria-labelledby="log-title">
+      <div class="log-head">
+        <h2 id="log-title">Events</h2>
+        <button type="button" id="clear-log">Clear</button>
+      </div>
+      <ol id="event-log" aria-live="off"></ol>
+    </section>
   </main>
 </body>
 </html>
