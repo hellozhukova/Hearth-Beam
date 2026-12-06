@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" class="auth-pending">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Hearth &amp; Beam staff portal</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5f4f1">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/portal.css">
+  <script type="module" src="../js/portal/dashboard.js"></script>
+</head>
+<body class="portal-body">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="auth-loader" role="status">
+    <span class="spinner" aria-hidden="true"></span>
+    <span>Checking your session…</span>
+    <span class="auth-loader__slow">Taking longer than usual? <a href="login.html">Go to sign in</a></span>
+    <noscript>The staff portal needs JavaScript enabled.</noscript>
+  </div>
+
+  <div class="portal">
+    <aside class="portal-sidebar" data-portal-sidebar aria-label="Sidebar"></aside>
+
+    <div class="portal-main">
+      <header class="portal-topbar" data-portal-topbar></header>
+
+      <main class="portal-content" id="main">
+        <section class="welcome" aria-labelledby="welcome-title">
+          <div>
+            <p class="welcome__date" data-today></p>
+            <h2 class="welcome__title" id="welcome-title" data-greeting>Welcome back</h2>
+            <p class="welcome__sub">Signed in as <strong data-user-email></strong>. Here's what's happening with your leads.</p>
+          </div>
+          <a class="portal-btn portal-btn--primary" href="leads.html?status=new">
+            Review new leads
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+        </section>
+
+        <section class="stat-grid" aria-label="Key numbers">
+          <a class="card stat-card" href="leads.html?status=new">
+            <span class="stat-card__top">
+              <span class="stat-card__label">New leads</span>
+              <span class="stat-card__icon stat-card__icon--new">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 13l2.5-8h13L21 13v6H3v-6z"/><path d="M3 13h5l1.5 2.5h5L16 13h5"/></svg>
+              </span>
+            </span>
+            <span class="stat-card__value" data-stat="new">–</span>
+            <span class="stat-card__meta">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+              <span data-stat-meta="new"></span>
+            </span>
+            <svg class="icon stat-card__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+
+          <a class="card stat-card" href="leads.html?status=contacted">
+            <span class="stat-card__top">
+              <span class="stat-card__label">In progress</span>
+              <span class="stat-card__icon stat-card__icon--contacted">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 12-8.5 8.5a2.1 2.1 0 0 1-3-3L12 9"/><path d="M17.6 15 22 10.6M14 4.5l5.5 5.5M11 6.5l3-3 3 1 3.5 3.5-3 3"/></svg>
+              </span>
+            </span>
+            <span class="stat-card__value" data-stat="contacted">–</span>
+            <span class="stat-card__meta">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span data-stat-meta="contacted"></span>
+            </span>
+            <svg class="icon stat-card__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+
+          <a class="card stat-card" href="leads.html?status=won">
+            <span class="stat-card__top">
+              <span class="stat-card__label">Won this month</span>
+              <span class="stat-card__icon stat-card__icon--won">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H4.5a3 3 0 0 0 3.5 4M16 6h3.5a3 3 0 0 1-3.5 4"/><path d="M12 13v4M8.5 20h7M10 17h4"/></svg>
+              </span>
+            </span>
+            <span class="stat-card__value" data-stat="won">–</span>
+            <span class="stat-card__meta">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+              <span data-stat-meta="won"></span>
+            </span>
+            <svg class="icon stat-card__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+        </section>
+
+        <div class="dash-grid">
+          <div class="dash-col">
+            <section class="card" aria-labelledby="pipeline-title">
+              <div class="card__head">
+                <div>
+                  <h2 class="card__title" id="pipeline-title">Open pipeline by service</h2>
+                  <p class="card__meta" data-pipeline-total></p>
+                </div>
+              </div>
+              <div class="card__body">
+                <ul class="pipeline" role="list" data-pipeline></ul>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="latest-title">
+              <div class="card__head">
+                <h2 class="card__title" id="latest-title">Latest leads</h2>
+                <a class="card__link" href="leads.html">
+                  View all
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+              </div>
+              <ul class="mini-leads" role="list" data-latest-leads></ul>
+            </section>
+          </div>
+
+          <section class="card" aria-labelledby="activity-title">
+            <div class="card__head">
+              <h2 class="card__title" id="activity-title">Recent activity</h2>
+              <span class="card__meta">Mock data</span>
+            </div>
+            <ol class="activity" role="list" data-activity></ol>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

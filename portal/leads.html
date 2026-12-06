@@ -1,0 +1,98 @@
+9<!DOCTYPE html>
+<html lang="en" class="auth-pending">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leads | Hearth &amp; Beam staff portal</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5f4f1">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/portal.css">
+  <script type="module" src="../js/portal/leads.js"></script>
+</head>
+<body class="portal-body">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="auth-loader" role="status">
+    <span class="spinner" aria-hidden="true"></span>
+    <span>Checking your session…</span>
+    <span class="auth-loader__slow">Taking longer than usual? <a href="login.html">Go to sign in</a></span>
+    <noscript>The staff portal needs JavaScript enabled.</noscript>
+  </div>
+
+  <div class="portal">
+    <aside class="portal-sidebar" data-portal-sidebar aria-label="Sidebar"></aside>
+
+    <div class="portal-main">
+      <header class="portal-topbar" data-portal-topbar></header>
+
+      <main class="portal-content" id="main">
+        <div class="page-intro">
+          <div>
+            <h2>All leads</h2>
+            <p>Estimate requests and enquiries from the website.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search">
+            <label class="visually-hidden" for="lead-search">Search leads</label>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="lead-search" type="search" placeholder="Search name, email, phone…" autocomplete="off" spellcheck="false">
+            <kbd aria-hidden="true">/</kbd>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Filter by status">
+            <button type="button" data-status-filter="all" aria-pressed="true">All <span class="segmented__count" data-count></span></button>
+            <button type="button" data-status-filter="new" aria-pressed="false">New <span class="segmented__count" data-count></span></button>
+            <button type="button" data-status-filter="contacted" aria-pressed="false">Contacted <span class="segmented__count" data-count></span></button>
+            <button type="button" data-status-filter="won" aria-pressed="false">Won <span class="segmented__count" data-count></span></button>
+            <button type="button" data-status-filter="lost" aria-pressed="false">Lost <span class="segmented__count" data-count></span></button>
+          </div>
+        </div>
+
+        <p class="results-meta" data-leads-summary aria-live="polite"></p>
+
+        <div class="card" data-leads-table>
+          <div class="table-wrap" role="region" aria-labelledby="leads-caption" tabindex="0">
+            <table class="data-table">
+              <caption id="leads-caption" class="visually-hidden">Leads</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Name</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Phone</th>
+                  <th scope="col">Service</th>
+                  <th scope="col">Estimate range</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Date</th>
+                </tr>
+              </thead>
+              <tbody data-leads-body></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card empty-state" data-leads-empty hidden>
+          <svg class="empty-state__art" viewBox="0 0 120 100" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="16" y="10" width="64" height="80" rx="9"/>
+              <path d="M30 30h36M30 44h28M30 58h18"/>
+              <circle cx="80" cy="64" r="16" fill="#fff"/>
+              <path d="m92 76 13 13"/>
+            </g>
+          </svg>
+          <h3 data-empty-title>No leads match your filters</h3>
+          <p data-empty-text>Try a different search term or status, or clear the filters to see every lead.</p>
+          <button class="portal-btn portal-btn--ghost" type="button" data-clear-filters>Clear filters</button>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
