@@ -40,3 +40,130 @@
 .ew *::after {
   box-sizing: border-box;
 }
+
+/* ---- Reset inside the widget --------------------------------------------
+   Keeps host-page element styles (heading fonts, margins, list padding)
+   from changing how the widget looks. :where() keeps specificity low, so
+   every ew- class below still wins.                                        */
+
+.ew :where(h1, h2, h3, h4, p, dl, dt, dd, ul, ol, li, fieldset, legend, figure) {
+  margin: 0;
+  padding: 0;
+}
+
+.ew :where(h1, h2, h3, h4) {
+  font: inherit;
+  letter-spacing: normal;
+  font-variation-settings: normal;
+  color: inherit;
+  text-align: inherit;
+}
+
+.ew :where(button, input, textarea, select) {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+.ew :where(svg) {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* ---- Shell: card ---------------------------------------------------------- */
+
+.ew {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ew-space-5);
+  width: 100%;
+  margin: 0;
+  padding: var(--ew-space-6);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: left;
+  background: var(--ew-surface);
+  border: 1px solid var(--ew-border);
+  border-radius: var(--ew-radius);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--ew-text) 6%, transparent),
+    0 16px 40px -20px color-mix(in srgb, var(--ew-text) 22%, transparent);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Shell: header -------------------------------------------------------- */
+
+.ew-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ew-space-1);
+}
+
+.ew-title {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.ew-subtitle {
+  font-size: 0.9375rem;
+  color: var(--ew-text-muted);
+}
+
+/* ---- Shell: progress ------------------------------------------------------ */
+
+.ew-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ew-space-2);
+}
+
+.ew-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ew-space-4);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.ew-progress-label {
+  font-weight: 600;
+}
+
+.ew-progress-step {
+  color: var(--ew-text-muted);
+}
+
+.ew-progress-track {
+  height: 6px;
+  overflow: hidden;
+  background: var(--ew-border);
+  border-radius: 999px;
+}
+
+.ew-progress-bar {
+  display: block;
+  height: 100%;
+  background: var(--ew-accent);
+  border-radius: inherit;
+}
+
+/* ---- Shell: content area ---------------------------------------------------- */
+
+.ew-body {
+  min-width: 0;
+}
+
+.ew-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 160px;
+  padding: var(--ew-space-5);
+  font-size: 0.9375rem;
+  color: var(--ew-text-muted);
+  text-align: center;
+  background: var(--ew-bg);
+  border: 1px dashed var(--ew-border);
+  border-radius: calc(var(--ew-radius) - 4px);
+}
