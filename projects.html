@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Hearth &amp; Beam Renovation</title>
+  <meta name="description" content="Browse recent kitchen, bathroom, basement and home addition projects by Hearth & Beam Renovation.">
+  <meta name="theme-color" content="#f6f0e6">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projects | Hearth & Beam Renovation">
+  <meta property="og:image" content="assets/images/og-image.jpg">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body class="has-grain" data-page="projects" id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" data-site-header></header>
+  <noscript>
+    <nav class="noscript-nav container" aria-label="Main">
+      <a href="index.html">Home</a> <a href="services.html">Services</a> <a href="projects.html">Projects</a> <a href="contact.html">Contact</a>
+    </nav>
+  </noscript>
+
+  <main id="main">
+
+    <section class="page-hero" aria-labelledby="page-title">
+      <svg class="page-hero__deco" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="60" y="40" width="220" height="280" rx="110" ry="110"/>
+          <rect x="140" y="90" width="220" height="280" rx="6"/>
+          <path d="M140 230h220M250 90v280"/>
+          <circle cx="90" cy="350" r="22"/>
+        </g>
+      </svg>
+      <div class="container page-hero__inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb" data-reveal>
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li><span aria-current="page">Projects</span></li>
+          </ol>
+        </nav>
+        <h1 id="page-title" data-reveal style="--reveal-delay: 80ms">Rooms that people <em class="accent">love</em> coming home to.</h1>
+        <p class="lede" data-reveal style="--reveal-delay: 160ms">
+          A selection of recent work from across the Portland metro. Filter by room, and open any photo for a closer look.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--flush-top" aria-labelledby="gallery-title">
+      <div class="container">
+        <h2 id="gallery-title" class="visually-hidden">Project gallery</h2>
+
+        <div class="projects-toolbar">
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">All <span class="chip__count" aria-hidden="true"></span></button>
+            <button class="chip" type="button" data-filter="kitchen" aria-pressed="false">Kitchens <span class="chip__count" aria-hidden="true"></span></button>
+            <button class="chip" type="button" data-filter="bathroom" aria-pressed="false">Bathrooms <span class="chip__count" aria-hidden="true"></span></button>
+            <button class="chip" type="button" data-filter="basement" aria-pressed="false">Basements <span class="chip__count" aria-hidden="true"></span></button>
+            <button class="chip" type="button" data-filter="addition" aria-pressed="false">Additions <span class="chip__count" aria-hidden="true"></span></button>
+          </div>
+          <p class="projects-toolbar__count" data-gallery-status aria-live="polite">Showing all 12 projects</p>
+        </div>
+
+        <ul class="gallery" role="list" data-gallery>
+          <li class="gallery__item" data-category="kitchen">
+            <button class="gallery__trigger" type="button" data-title="Alder Street Kitchen" data-meta="Kitchen · Northeast Portland" aria-label="View larger photo: Alder Street Kitchen">
+              <img src="assets/images/gallery-kitchen-01.jpg" width="1600" height="1200" loading="lazy"
+                   alt="Two-tone kitchen with deep green lower cabinets, white oak uppers and a marble-look quartz island">
+              <span class="gallery__overlay">
+                <span>
+                  <span class="gallery__title">Alder Street Kitchen</span>
+                  <span class="gallery__meta">Kitchen · Northeast Portland</span>
+                </span>
+                <span class="gallery__zoom" aria-hidden="true">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" focusable="false"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                </span>
+              </span>
+            </button>
+          </li>
+          <li class="gallery__item" data-category="bathroom">
+            <button class="gallery__trigger" type="button" data-title="Oak Hollow Primary Bath" data-meta="Bathroom · Lake Oswego" aria-label="View larger photo: Oak Hollow Primary Bath">
+              <img src="assets/images/gallery-bathroom-01.jpg" width="1600" height="1200" loading="lazy"
+                   alt="Primary bathroom with a curbless shower, warm stone tile and a floating walnut vanity">
+              <span class="gallery__overlay">
+                <span>
+                  <span class="gallery__title">Oak Hollow Primary Bath</span>
+                  <span class="gallery__meta">Bathroom · Lake Oswego</span>
+                </span>
+                <span class="gallery__zoom" aria-hidden="true">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" focusable="false"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                </span>
+              </span>
+            </button>
+          </li>
+          <li class="gallery__item" data-category="addition">
+            <button class="gallery__trigger" type="button" data-title="Garden Room Addition" data-meta="Addition · Lake Oswego" aria-label="View larger photo: Garden Room Addition">
+              <img src="assets/images/gallery-addition-01.jpg" width="1600" height="1200" loading="lazy"
+                   alt="Single-story garden room addition with floor-to-ceiling windows and a vaulted wood ceiling">
+              <span class="gallery__overlay">
+                <span>
+                  <span class="gallery__title">Garden Room Addition</span>
+                  <span class="gallery__meta">Addition · Lake Oswego</span>
+                </span>
+                <span class="gallery__zoom" aria-hidden="true">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" focusable="false"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                </span>
+              </span>
+            </button>
+          </li>
+          <li class="gallery__item" data-category="basement">
+            <button class="gallery__trigger" type="button" data-title="Cedar Lane Basement" data-meta="Basement · Beaverton" aria-label="View larger photo: Cedar Lane Basement">
+              <img src="assets/images/gallery-basement-01.jpg" width="1600" height="1200" loading="lazy"
+                   alt="Basement family room with a wet bar, built-in media wall and warm lighting">
+              <span class="gallery__overlay">
+                <span>
+                  <span class="gallery__title">Cedar Lane Basement</span>
+                  <span class="gallery__meta">Basement · Beaverton</span>
+                </span>
+                <span class="gallery__zoom" aria-hidden="true">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" focusable="false"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                </span>
+              </span>
+            </button>
+          </li>
+          <li class="gallery__item" data-category="kitchen">
+            <button class="gallery__trigger" type="button" data-title="Hawthorne Bungalow Kitchen" data-meta="Kitchen · Southeast Portland" aria-label="View larger photo: Hawthorne Bungalow Kitchen">
+              <img src="assets/images/gallery-kitchen-02.jpg" width="1600" height="1200" loading="lazy"
+                   alt="Compact bungalow kitchen with cream cabinets, a farmhouse sink and a patterned cement tile floor">
+              <span class="gallery__overlay">
+                <span>
+                  <span class="gallery__title">Hawthorne Bungalow Kitchen</span>
+                  <span class="gallery__meta">Kitchen · Southeast Portland</span>
+                </span>
+                <span class="gallery__zoom" aria-hidden="true">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" focusable="false"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                </span>
+              </span>
+            </button>
+          </li>
+          <li class="gallery__item" data-category="bathroom">
+            <button class="gallery__trigger" type="button" data-title="Juniper Guest Bath" data-meta="Bathroom · Milwaukie" aria-label="View larger photo: Juniper Guest Bath">
+              <img src="assets/images/gallery-bathroom-02.jpg" width="1600" height="1200" loading="lazy"
+                   alt="Small guest bathroom with terracotta tile, a round mirror and an aged brass faucet">
+              <span class="gallery__overlay">
+                <span>
+                  <span class="gallery__title">Juniper Guest Bath</span>
+                  <span class="gallery__meta">Bathroom · Milwaukie</span>
+                </span>
+                <span class="gallery__zoom" aria-hidden="true">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" focusable="false"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                </span>
+              </span>
+            </button>
+          </li>
+          <li class="gallery__item" data-category="basement">
+            <button class="gallery__trigger" type="button" data-title="Riverview Guest Suite" data-meta="Basement · West Linn" aria-label="View larger photo: Riverview Guest Suite">
+              <img src="assets/images/gallery-basement-02.jpg" width="1600" height="1200" loading="lazy"
+                   alt="Basement guest bedroom with an egress window, linen bedding and a wood-paneled accent wall">
+              <span class="gallery__overlay">
+                <span>
+                  <span class="gallery__title">Riverview Guest Suite</span>
+                  <span class="gallery__meta">Basement · West Linn</span>
+                </span>
+                <span class="gallery__zoom" aria-hidden="true">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" focusable="false"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                </span>
+              </span>
+            </button>
+          </li>
+          <li class="gallery__item" data-category="addition">
+            <button class="gallery__trigger" type="button" data-title="Craftsman Second Story" data-meta="Addition · Southwest Portland" aria-label="View larger photo: Craftsman Second Story">
+              <img src="assets/images/gallery-addition-02.jpg" width="1600" height="1200" loading="lazy"
+                   alt="Craftsman home with a seamlessly matched second-story addition and new dormers">
+              <span class="gallery__overlay">
+                <span>
+                  <span class="gallery__title">Craftsman Second Story</span>
+                  <span class="gallery__meta">Addition · Southwest Portland</span>
+                </span>
+                <span class="gallery__zoom" aria-hidden="true">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" focusable="false"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                </span>
+              </span>
+            </button>
+          </li>
+          <li class="gallery__item" data-category="kitchen">
+            <button class="gallery__trigger" type="button" data-title="Willow Creek Kitchen" data-meta="Kitchen · Tigard" aria-label="View larger photo: Willow Creek Kitchen">
+              <img src="assets/images/gallery-kitchen-03.jpg" width="1600" height="1200" loading="lazy"
+                   alt="Open-plan kitchen with a walnut island, black steel windows and a plaster range hood">
+              <span class="gallery__overlay">
+                <span>
+                  <span class="gallery__title">Willow Creek Kitchen</span>
+                  <span class="gallery__meta">Kitchen · Tigard</span>
+                </span>
+                <span class="gallery__zoom" aria-hidden="true">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" focusable="false"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                </span>
+              </span>
+            </button>
+          </li>
+          <li class="gallery__item" data-category="bathroom">
+            <button class="gallery__trigger" type="button" data-title="Fernhill Family Bath" data-meta="Bathroom · Northeast Portland" aria-label="View larger photo: Fernhill Family Bath">
+              <img src="assets/images/gallery-bathroom-03.jpg" width="1600" height="1200" loading="lazy"
+                   alt="Family bathroom with a tub and shower combo, sage green tile and a double vanity">
+              <span class="gallery__overlay">
+                <span>
+                  <span class="gallery__title">Fernhill Family Bath</span>
+                  <span class="gallery__meta">Bathroom · Northeast Portland</span>
+                </span>
+                <span class="gallery__zoom" aria-hidden="true">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" focusable="false"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                </span>
+              </span>
+            </button>
+          </li>
+          <li class="gallery__item" data-category="addition">
+            <button class="gallery__trigger" type="button" data-title="Primary Suite Bump-Out" data-meta="Addition · Happy Valley" aria-label="View larger photo: Primary Suite Bump-Out">
+              <img src="assets/images/gallery-addition-03.jpg" width="1600" height="1200" loading="lazy"
+                   alt="Bright primary bedroom in a new bump-out with a window seat and board-and-batten walls">
+              <span class="gallery__overlay">
+                <span>
+                  <span class="gallery__title">Primary Suite Bump-Out</span>
+                  <span class="gallery__meta">Addition · Happy Valley</span>
+                </span>
+                <span class="gallery__zoom" aria-hidden="true">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" focusable="false"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                </span>
+              </span>
+            </button>
+          </li>
+          <li class="gallery__item" data-category="basement">
+            <button class="gallery__trigger" type="button" data-title="Larch Street Studio" data-meta="Basement · Southeast Portland" aria-label="View larger photo: Larch Street Studio">
+              <img src="assets/images/gallery-basement-03.jpg" width="1600" height="1200" loading="lazy"
+                   alt="Basement home office with a built-in desk, open shelving and soft task lighting">
+              <span class="gallery__overlay">
+                <span>
+                  <span class="gallery__title">Larch Street Studio</span>
+                  <span class="gallery__meta">Basement · Southeast Portland</span>
+                </span>
+                <span class="gallery__zoom" aria-hidden="true">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" focusable="false"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                </span>
+              </span>
+            </button>
+          </li>
+        </ul>
+
+        <p class="empty-note" data-gallery-empty hidden>No projects in this category yet. Check back soon.</p>
+      </div>
+    </section>
+
+    <dialog class="lightbox on-dark" data-lightbox aria-label="Project photo viewer">
+      <button class="lightbox__btn lightbox__close" type="button" data-lightbox-close aria-label="Close photo viewer">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <figure class="lightbox__figure">
+        <img class="lightbox__img" alt="" width="1600" height="1200">
+        <figcaption class="lightbox__caption">
+          <div>
+            <p class="lightbox__title"></p>
+            <p class="lightbox__meta"></p>
+          </div>
+          <div class="lightbox__nav">
+            <span class="lightbox__counter" aria-live="polite"></span>
+            <button class="lightbox__btn" type="button" data-lightbox-prev aria-label="Previous photo">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+            </button>
+            <button class="lightbox__btn" type="button" data-lightbox-next aria-label="Next photo">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </figcaption>
+      </figure>
+    </dialog>
+
+    <section class="section cta-band on-dark" aria-labelledby="cta-title">
+      <svg class="cta-band__deco" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M40 400V200a160 160 0 0 1 320 0v200"/>
+          <path d="M80 400V205a120 120 0 0 1 240 0v195"/>
+          <path d="M120 400V210a80 80 0 0 1 160 0v190"/>
+          <path d="M160 400V215a40 40 0 0 1 80 0v185"/>
+        </g>
+      </svg>
+      <div class="container cta-band__inner">
+        <div data-reveal>
+          <h2 id="cta-title">Picture your home <em>here.</em></h2>
+          <p>Every project above started with a 45-minute conversation. Yours can start this week.</p>
+        </div>
+        <div class="cta-band__actions" data-reveal style="--reveal-delay: 120ms">
+          <a class="btn btn--light btn--lg" href="index.html#estimate">
+            Get your estimate
+            <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--outline-light btn--lg" href="contact.html">Contact us</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" data-site-footer></footer>
+</body>
+</html>
