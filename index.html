@@ -21,11 +21,13 @@
   <script>document.documentElement.classList.add('js');</script>
   <script type="module" src="js/main.js"></script>
   <script type="module">
-    // Estimate widget: generic component + this site's questions and prices.
+    // Estimate widget: generic component + this site's questions and prices,
+    // saving leads to Supabase through this site's adapter.
     import './widget/estimate-widget.js';
     import config from './widget/configs/hearth-and-beam.js';
+    import { submitLead } from './js/estimate-submit.js';
 
-    document.querySelector('estimate-widget').config = config;
+    document.querySelector('estimate-widget').config = { ...config, onSubmit: submitLead };
   </script>
 </head>
 <body class="has-grain" data-page="home" id="top">
