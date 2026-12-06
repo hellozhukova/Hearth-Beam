@@ -30,6 +30,10 @@
   --ew-space-5: 24px;
   --ew-space-6: 32px;
 
+  /* Derived from the tokens above. Change the tokens, not these. */
+  --ew-radius-full: calc(var(--ew-radius) * 100);
+  --ew-border-strong: color-mix(in srgb, var(--ew-text-muted) 65%, var(--ew-surface));
+
   box-sizing: border-box;
   font-family: var(--ew-font);
   color: var(--ew-text);
@@ -139,7 +143,7 @@
   height: 6px;
   overflow: hidden;
   background: var(--ew-border);
-  border-radius: 999px;
+  border-radius: var(--ew-radius-full);
 }
 
 .ew-progress-bar {
@@ -165,5 +169,87 @@
   text-align: center;
   background: var(--ew-bg);
   border: 1px dashed var(--ew-border);
-  border-radius: calc(var(--ew-radius) - 4px);
+  border-radius: calc(var(--ew-radius) * 0.75);
+}
+
+/* ---- Buttons ------------------------------------------------------------------- */
+
+.ew-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ew-space-2);
+  min-height: 48px;
+  padding: var(--ew-space-2) var(--ew-space-5);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: var(--ew-radius-full);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.ew-btn:focus-visible {
+  outline: 2px solid var(--ew-accent);
+  outline-offset: 2px;
+}
+
+.ew-btn-icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ew-btn-primary {
+  color: var(--ew-accent-contrast);
+  background: var(--ew-accent);
+}
+
+.ew-btn-primary:hover:not(:disabled) {
+  background: var(--ew-accent-hover);
+}
+
+.ew-btn-secondary {
+  color: var(--ew-text);
+  background: var(--ew-surface);
+  border-color: var(--ew-border-strong);
+}
+
+.ew-btn-secondary:hover:not(:disabled) {
+  background: var(--ew-bg);
+  border-color: var(--ew-text);
+}
+
+.ew-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* ---- Shell: navigation ----------------------------------------------------------- */
+
+.ew-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ew-space-3);
+  padding-top: var(--ew-space-5);
+  border-top: 1px solid var(--ew-border);
+}
+
+/* ---- Motion -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ew *,
+  .ew *::before,
+  .ew *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
