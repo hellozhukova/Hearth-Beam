@@ -1,0 +1,1081 @@
+/* ==========================================================================
+   Estimate widget (ew)
+   Standalone: no site stylesheet, class or variable is used here.
+   Restyle the widget for another site by changing the tokens on .ew only.
+   ========================================================================== */
+
+/* ---- Theme tokens ------------------------------------------------------- */
+
+.ew {
+  /* Colors */
+  --ew-bg: #F6F0E6;
+  --ew-surface: #FFFCF7;
+  --ew-text: #2A211C;
+  --ew-text-muted: #5E5047;
+  --ew-border: #E8DCCB;
+  --ew-accent: #A64B2A;
+  --ew-accent-hover: #86391E;
+  --ew-accent-contrast: #FFFFFF;
+  --ew-error: #8E2E2B;
+
+  /* Shape and type */
+  --ew-radius: 16px;
+  --ew-font: 'Instrument Sans', system-ui, sans-serif;
+
+  /* Spacing */
+  --ew-space-1: 4px;
+  --ew-space-2: 8px;
+  --ew-space-3: 12px;
+  --ew-space-4: 16px;
+  --ew-space-5: 24px;
+  --ew-space-6: 32px;
+
+  /* Derived from the tokens above. Change the tokens, not these. */
+  --ew-radius-full: calc(var(--ew-radius) * 100);
+  --ew-border-strong: color-mix(in srgb, var(--ew-text-muted) 65%, var(--ew-surface));
+  --ew-accent-tint: color-mix(in srgb, var(--ew-accent) 7%, var(--ew-surface));
+
+  box-sizing: border-box;
+  font-family: var(--ew-font);
+  color: var(--ew-text);
+}
+
+.ew *,
+.ew *::before,
+.ew *::after {
+  box-sizing: border-box;
+}
+
+/* ---- Reset inside the widget --------------------------------------------
+   Keeps host-page element styles (heading fonts, margins, list padding)
+   from changing how the widget looks. :where() keeps specificity low, so
+   every ew- class below still wins.                                        */
+
+.ew :where(h1, h2, h3, h4, p, dl, dt, dd, ul, ol, li, fieldset, legend, figure) {
+  margin: 0;
+  padding: 0;
+}
+
+.ew :where(h1, h2, h3, h4) {
+  font: inherit;
+  letter-spacing: normal;
+  font-variation-settings: normal;
+  color: inherit;
+  text-align: inherit;
+}
+
+.ew :where(button, input, textarea, select) {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+.ew :where(svg) {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* ---- Shell: card ---------------------------------------------------------- */
+
+.ew {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ew-space-5);
+  width: 100%;
+  margin: 0;
+  padding: var(--ew-space-6);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: left;
+  background: var(--ew-surface);
+  border: 1px solid var(--ew-border);
+  border-radius: var(--ew-radius);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--ew-text) 6%, transparent),
+    0 16px 40px -20px color-mix(in srgb, var(--ew-text) 22%, transparent);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Shell: header -------------------------------------------------------- */
+
+.ew-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ew-space-1);
+}
+
+.ew-title {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.ew-subtitle {
+  font-size: 0.9375rem;
+  color: var(--ew-text-muted);
+}
+
+/* ---- Shell: progress ------------------------------------------------------ */
+
+.ew-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ew-space-2);
+}
+
+.ew-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ew-space-4);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.ew-progress-label {
+  font-weight: 600;
+}
+
+.ew-progress-step {
+  color: var(--ew-text-muted);
+}
+
+.ew-progress-track {
+  height: 6px;
+  overflow: hidden;
+  background: var(--ew-border);
+  border-radius: var(--ew-radius-full);
+}
+
+.ew-progress-bar {
+  display: block;
+  height: 100%;
+  background: var(--ew-accent);
+  border-radius: inherit;
+}
+
+/* ---- Shell: content area ---------------------------------------------------- */
+
+.ew-body {
+  min-width: 0;
+}
+
+.ew-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 160px;
+  padding: var(--ew-space-5);
+  font-size: 0.9375rem;
+  color: var(--ew-text-muted);
+  text-align: center;
+  background: var(--ew-bg);
+  border: 1px dashed var(--ew-border);
+  border-radius: calc(var(--ew-radius) * 0.75);
+}
+
+/* ---- Buttons ------------------------------------------------------------------- */
+
+.ew-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ew-space-2);
+  min-height: 48px;
+  padding: var(--ew-space-2) var(--ew-space-5);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: var(--ew-radius-full);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.ew-btn:focus-visible {
+  outline: 2px solid var(--ew-accent);
+  outline-offset: 2px;
+}
+
+.ew-btn-icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ew-btn-primary {
+  color: var(--ew-accent-contrast);
+  background: var(--ew-accent);
+}
+
+.ew-btn-primary:hover:not(:disabled) {
+  background: var(--ew-accent-hover);
+}
+
+.ew-btn-secondary {
+  color: var(--ew-text);
+  background: var(--ew-surface);
+  border-color: var(--ew-border-strong);
+}
+
+.ew-btn-secondary:hover:not(:disabled) {
+  background: var(--ew-bg);
+  border-color: var(--ew-text);
+}
+
+.ew-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* Loading: keeps the primary look while disabled, with a spinner. */
+.ew-btn-loading:disabled {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.ew-spinner {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 2px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: ew-spin 0.8s linear infinite;
+}
+
+@keyframes ew-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ew-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* ---- Shell: navigation ----------------------------------------------------------- */
+
+.ew-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ew-space-3);
+  padding-top: var(--ew-space-5);
+  border-top: 1px solid var(--ew-border);
+}
+
+/* ---- Helpers ------------------------------------------------------------------------ */
+
+/* Hides content visually but keeps it for screen readers and keyboard focus. */
+.ew-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Steps ----------------------------------------------------------------------------- */
+
+.ew-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ew-space-5);
+}
+
+.ew-step-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ew-space-1);
+}
+
+.ew-question {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ew-helper {
+  font-size: 0.9375rem;
+  color: var(--ew-text-muted);
+}
+
+/* ---- Option cards (radio) ---------------------------------------------------------------- */
+
+.ew-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ew-space-3);
+}
+
+.ew-options-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 640px) {
+  .ew-options-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ew-choice {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.ew-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ew-space-1);
+  height: 100%;
+  min-height: 44px;
+  padding: var(--ew-space-4);
+  padding-right: var(--ew-space-6);
+  background: var(--ew-surface);
+  border: 1px solid var(--ew-border);
+  border-radius: calc(var(--ew-radius) * 0.75);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.ew-card-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--ew-space-2);
+  color: var(--ew-accent);
+  background: var(--ew-bg);
+  border-radius: calc(var(--ew-radius) * 0.5);
+  transition: background-color 150ms ease;
+}
+
+.ew-card-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ew-card-label {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ew-card-desc {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--ew-text-muted);
+}
+
+/* Radio indicator in the top-right corner */
+.ew-card-check {
+  position: absolute;
+  top: var(--ew-space-4);
+  right: var(--ew-space-4);
+  width: 20px;
+  height: 20px;
+  background: var(--ew-surface);
+  border: 1.5px solid var(--ew-border-strong);
+  border-radius: 50%;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.ew-choice:hover input:not(:checked) + .ew-card {
+  border-color: var(--ew-border-strong);
+}
+
+.ew-choice input:checked + .ew-card {
+  background: var(--ew-accent-tint);
+  border-color: var(--ew-accent);
+  box-shadow: inset 0 0 0 1px var(--ew-accent);
+}
+
+.ew-choice input:checked + .ew-card .ew-card-icon {
+  background: var(--ew-surface);
+}
+
+.ew-choice input:checked + .ew-card .ew-card-check {
+  border-color: var(--ew-accent);
+  box-shadow: inset 0 0 0 4px var(--ew-surface);
+  background: var(--ew-accent);
+}
+
+.ew-choice input:focus-visible + .ew-card {
+  outline: 2px solid var(--ew-accent);
+  outline-offset: 2px;
+}
+
+/* ---- Checkboxes ---------------------------------------------------------------------------- */
+
+.ew-check {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.ew-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ew-space-3);
+  height: 100%;
+  min-height: 44px;
+  padding: var(--ew-space-4);
+  background: var(--ew-surface);
+  border: 1px solid var(--ew-border);
+  border-radius: calc(var(--ew-radius) * 0.75);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.ew-check-box {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  background: var(--ew-surface);
+  border: 1.5px solid var(--ew-border-strong);
+  border-radius: calc(var(--ew-radius) * 0.375);
+  transition: border-color 150ms ease;
+}
+
+.ew-check-box svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--ew-accent);
+  stroke-width: 2.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
+}
+
+.ew-check-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ew-check-label {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ew-check-desc {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--ew-text-muted);
+}
+
+.ew-check:hover input:not(:checked) + .ew-check-row {
+  border-color: var(--ew-border-strong);
+}
+
+.ew-check input:checked + .ew-check-row {
+  background: var(--ew-accent-tint);
+  border-color: var(--ew-accent);
+  box-shadow: inset 0 0 0 1px var(--ew-accent);
+}
+
+.ew-check input:checked + .ew-check-row .ew-check-box {
+  border-color: var(--ew-accent);
+}
+
+.ew-check input:checked + .ew-check-row .ew-check-box svg {
+  opacity: 1;
+  transform: none;
+}
+
+.ew-check input:focus-visible + .ew-check-row {
+  outline: 2px solid var(--ew-accent);
+  outline-offset: 2px;
+}
+
+/* ---- Pills (radio) ------------------------------------------------------------------------ */
+
+.ew-pills-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ew-space-3);
+}
+
+.ew-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ew-space-2);
+}
+
+.ew-pill-choice {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.ew-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ew-space-2);
+  min-height: 44px;
+  padding: var(--ew-space-2) var(--ew-space-4);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  background: var(--ew-surface);
+  border: 1px solid var(--ew-border-strong);
+  border-radius: var(--ew-radius-full);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    color 150ms ease;
+}
+
+.ew-pill-meta {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--ew-text-muted);
+}
+
+.ew-pill-choice:hover input:not(:checked) + .ew-pill {
+  border-color: var(--ew-text);
+}
+
+.ew-pill-choice input:checked + .ew-pill {
+  color: var(--ew-accent);
+  background: var(--ew-accent-tint);
+  border-color: var(--ew-accent);
+  box-shadow: inset 0 0 0 1px var(--ew-accent);
+}
+
+.ew-pill-choice input:focus-visible + .ew-pill {
+  outline: 2px solid var(--ew-accent);
+  outline-offset: 2px;
+}
+
+/* ---- Range slider ------------------------------------------------------------------------ */
+
+.ew-range {
+  display: flex;
+  flex-direction: column;
+}
+
+.ew-range-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ew-text-muted);
+}
+
+.ew-range-value {
+  display: block;
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ew-range-unit {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  color: var(--ew-text-muted);
+}
+
+/* --ew-range-fill is the filled share of the track (set inline; JS updates it later). */
+.ew-range-input {
+  --ew-range-fill: 50%;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ew-range-input:focus-visible {
+  outline: none;
+}
+
+/* Chrome, Safari, Edge */
+.ew-range-input::-webkit-slider-runnable-track {
+  height: 6px;
+  background: linear-gradient(
+    to right,
+    var(--ew-accent) var(--ew-range-fill),
+    var(--ew-border) var(--ew-range-fill)
+  );
+  border-radius: var(--ew-radius-full);
+}
+
+.ew-range-input::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  margin-top: -9px;
+  background: var(--ew-surface);
+  border: 2px solid var(--ew-accent);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ew-text) 25%, transparent);
+  transition: box-shadow 150ms ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ew-range-input:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 3px var(--ew-surface),
+    0 0 0 5px var(--ew-accent);
+}
+
+/* Firefox */
+.ew-range-input::-moz-range-track {
+  height: 6px;
+  background: var(--ew-border);
+  border-radius: var(--ew-radius-full);
+}
+
+.ew-range-input::-moz-range-progress {
+  height: 6px;
+  background: var(--ew-accent);
+  border-radius: var(--ew-radius-full);
+}
+
+.ew-range-input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  background: var(--ew-surface);
+  border: 2px solid var(--ew-accent);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ew-text) 25%, transparent);
+  transition: box-shadow 150ms ease;
+}
+
+.ew-range-input:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 0 0 3px var(--ew-surface),
+    0 0 0 5px var(--ew-accent);
+}
+
+.ew-range-scale {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ew-space-4);
+  font-size: 0.8125rem;
+  color: var(--ew-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Result ------------------------------------------------------------------------------ */
+
+.ew-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ew-space-5);
+}
+
+.ew-price-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ew-space-1);
+  padding: var(--ew-space-5);
+  background: var(--ew-bg);
+  border-radius: calc(var(--ew-radius) * 0.75);
+}
+
+.ew-price {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--ew-space-2);
+  font-size: clamp(1.625rem, 1rem + 3vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ew-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.ew-price > span {
+  white-space: nowrap;
+}
+
+.ew-summary {
+  display: flex;
+  flex-direction: column;
+}
+
+.ew-summary-row {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: var(--ew-space-3);
+  align-items: center;
+  padding-block: var(--ew-space-1);
+  border-bottom: 1px solid var(--ew-border);
+}
+
+.ew-summary-term {
+  font-size: 0.875rem;
+  color: var(--ew-text-muted);
+}
+
+.ew-summary-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ew-space-3);
+  min-width: 0;
+  font-weight: 600;
+}
+
+.ew-summary-value > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ew-edit {
+  flex-shrink: 0;
+  min-width: 44px;
+  min-height: 44px;
+  margin-right: calc(-1 * var(--ew-space-2));
+  padding: 0 var(--ew-space-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ew-accent);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: calc(var(--ew-radius) * 0.5);
+  text-underline-offset: 3px;
+}
+
+.ew-edit:hover {
+  color: var(--ew-accent-hover);
+  text-decoration: underline;
+}
+
+.ew-edit:focus-visible {
+  outline: 2px solid var(--ew-accent);
+  outline-offset: 0;
+}
+
+.ew-disclaimer {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ew-text-muted);
+}
+
+.ew-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ew-space-3);
+}
+
+/* ---- Lead form ------------------------------------------------------------------------------ */
+
+.ew-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ew-space-4);
+}
+
+.ew-form > .ew-step-head {
+  margin-bottom: var(--ew-space-1);
+}
+
+.ew-form > .ew-actions {
+  margin-top: var(--ew-space-2);
+}
+
+.ew-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ew-space-4);
+}
+
+.ew-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ew-space-2);
+  min-width: 0;
+}
+
+.ew-label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ew-optional {
+  font-weight: 400;
+  color: var(--ew-text-muted);
+}
+
+.ew-input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: var(--ew-space-3) var(--ew-space-4);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--ew-text);
+  background: var(--ew-surface);
+  border: 1px solid var(--ew-border-strong);
+  border-radius: calc(var(--ew-radius) * 0.625);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ew-input::placeholder {
+  color: var(--ew-text-muted);
+  opacity: 0.75;
+}
+
+.ew-input:hover {
+  border-color: var(--ew-text-muted);
+}
+
+.ew-input:focus-visible {
+  border-color: var(--ew-accent);
+  outline: 2px solid var(--ew-accent);
+  outline-offset: 0;
+}
+
+.ew-textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+/* Error state */
+.ew-input[aria-invalid="true"] {
+  border-color: var(--ew-error);
+}
+
+.ew-input[aria-invalid="true"]:focus-visible {
+  border-color: var(--ew-error);
+  outline-color: var(--ew-error);
+}
+
+.ew-error-text {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ew-space-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ew-error);
+}
+
+.ew-error-text svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Consent checkbox: reuses the .ew-check-box square from the extras step. */
+.ew-consent {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ew-space-3);
+  min-height: 44px;
+  padding-block: var(--ew-space-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.ew-consent:hover input:not(:checked) + .ew-check-box {
+  border-color: var(--ew-text-muted);
+}
+
+.ew-consent input:checked + .ew-check-box {
+  border-color: var(--ew-accent);
+}
+
+.ew-consent input:checked + .ew-check-box svg {
+  opacity: 1;
+  transform: none;
+}
+
+.ew-consent input:focus-visible + .ew-check-box {
+  outline: 2px solid var(--ew-accent);
+  outline-offset: 2px;
+}
+
+/* ---- Success ------------------------------------------------------------------------------ */
+
+.ew-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ew-space-5);
+  padding-block: var(--ew-space-4);
+  text-align: center;
+}
+
+.ew-success-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  color: var(--ew-accent);
+  background: var(--ew-accent-tint);
+  border-radius: 50%;
+}
+
+.ew-success-icon svg {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ew-success > .ew-question {
+  max-width: 26ch;
+  font-size: 1.25rem;
+  text-wrap: balance;
+}
+
+.ew-success > .ew-price-panel {
+  align-items: center;
+  align-self: stretch;
+}
+
+.ew-success .ew-price {
+  justify-content: center;
+}
+
+.ew-price-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ew-text-muted);
+}
+
+.ew-success > .ew-actions {
+  justify-content: center;
+}
+
+/* ---- Small screens ----------------------------------------------------------------- */
+
+@media (max-width: 480px) {
+  .ew {
+    padding: var(--ew-space-5) var(--ew-space-4);
+  }
+
+  /* HTML order stays Back → Next; Next is shown on top. */
+  .ew-footer {
+    flex-direction: column-reverse;
+  }
+
+  .ew-footer .ew-btn,
+  .ew-actions .ew-btn {
+    width: 100%;
+  }
+
+  .ew-actions {
+    flex-direction: column;
+  }
+
+  .ew-success > .ew-actions {
+    align-self: stretch;
+  }
+
+  .ew-price-panel {
+    padding: var(--ew-space-4);
+  }
+
+  .ew-summary-row {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+
+  .ew-form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ew-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Cards with an icon put it beside the text to save height. */
+  .ew-card:has(.ew-card-icon) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 var(--ew-space-3);
+    align-items: center;
+  }
+
+  .ew-card-icon {
+    grid-row: span 2;
+    margin-bottom: 0;
+  }
+
+  .ew-card-icon ~ .ew-card-label {
+    align-self: end;
+  }
+
+  .ew-card-icon ~ .ew-card-desc {
+    align-self: start;
+  }
+}
+
+/* ---- Motion -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ew *,
+  .ew *::before,
+  .ew *::after {
+    transition-duration: 0.01ms !important;
+  }
+
+  /* No spinning: the ring gently fades instead, and the text says "Sending…". */
+  .ew-spinner {
+    border-color: currentColor;
+    animation: ew-pulse 1.6s ease-in-out infinite;
+  }
+}
