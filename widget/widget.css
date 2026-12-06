@@ -401,6 +401,99 @@
   outline-offset: 2px;
 }
 
+/* ---- Checkboxes ---------------------------------------------------------------------------- */
+
+.ew-check {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.ew-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ew-space-3);
+  height: 100%;
+  min-height: 44px;
+  padding: var(--ew-space-4);
+  background: var(--ew-surface);
+  border: 1px solid var(--ew-border);
+  border-radius: calc(var(--ew-radius) * 0.75);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.ew-check-box {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  background: var(--ew-surface);
+  border: 1.5px solid var(--ew-border-strong);
+  border-radius: calc(var(--ew-radius) * 0.375);
+  transition: border-color 150ms ease;
+}
+
+.ew-check-box svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--ew-accent);
+  stroke-width: 2.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
+}
+
+.ew-check-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ew-check-label {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ew-check-desc {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--ew-text-muted);
+}
+
+.ew-check:hover input:not(:checked) + .ew-check-row {
+  border-color: var(--ew-border-strong);
+}
+
+.ew-check input:checked + .ew-check-row {
+  background: var(--ew-accent-tint);
+  border-color: var(--ew-accent);
+  box-shadow: inset 0 0 0 1px var(--ew-accent);
+}
+
+.ew-check input:checked + .ew-check-row .ew-check-box {
+  border-color: var(--ew-accent);
+}
+
+.ew-check input:checked + .ew-check-row .ew-check-box svg {
+  opacity: 1;
+  transform: none;
+}
+
+.ew-check input:focus-visible + .ew-check-row {
+  outline: 2px solid var(--ew-accent);
+  outline-offset: 2px;
+}
+
 /* ---- Range slider ------------------------------------------------------------------------ */
 
 .ew-range {
