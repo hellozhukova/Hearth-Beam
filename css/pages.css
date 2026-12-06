@@ -507,10 +507,19 @@
   color: var(--color-text-muted);
 }
 
-/* Host box for the estimate widget (widget/widget.css styles everything inside). */
+/* Host box for <estimate-widget>. Everything inside is styled in its shadow DOM
+   (widget/widget.css), so site styles can't reach it. Theme it with --ew-* tokens. */
 #estimate-widget {
   max-width: 720px;
   margin-inline: auto;
+}
+
+.estimate__noscript {
+  padding: var(--space-m);
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-m);
 }
 
 /* ---- CTA band ------------------------------------------------------------------------------------ */
