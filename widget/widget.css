@@ -235,6 +235,35 @@
   opacity: 0.45;
 }
 
+/* Loading: keeps the primary look while disabled, with a spinner. */
+.ew-btn-loading:disabled {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.ew-spinner {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 2px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: ew-spin 0.8s linear infinite;
+}
+
+@keyframes ew-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ew-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
 /* ---- Shell: navigation ----------------------------------------------------------- */
 
 .ew-footer {
@@ -854,6 +883,37 @@
   resize: vertical;
 }
 
+/* Error state */
+.ew-input[aria-invalid="true"] {
+  border-color: var(--ew-error);
+}
+
+.ew-input[aria-invalid="true"]:focus-visible {
+  border-color: var(--ew-error);
+  outline-color: var(--ew-error);
+}
+
+.ew-error-text {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ew-space-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ew-error);
+}
+
+.ew-error-text svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* Consent checkbox: reuses the .ew-check-box square from the extras step. */
 .ew-consent {
   position: relative;
@@ -951,5 +1011,11 @@
   .ew *::before,
   .ew *::after {
     transition-duration: 0.01ms !important;
+  }
+
+  /* No spinning: the ring gently fades instead, and the text says "Sending…". */
+  .ew-spinner {
+    border-color: currentColor;
+    animation: ew-pulse 1.6s ease-in-out infinite;
   }
 }

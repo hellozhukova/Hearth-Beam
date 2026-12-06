@@ -518,7 +518,7 @@
 
         <!-- ==================== Lead form ==================== -->
         <section class="playground-screen" aria-label="Lead form">
-            <p class="playground-label">Lead form</p>
+            <p class="playground-label">Lead form · with error and loading examples</p>
 
             <div class="ew">
                 <header class="ew-header">
@@ -542,7 +542,11 @@
                         <div class="ew-form-row">
                             <div class="ew-field">
                                 <label class="ew-label" for="ew-email">Email</label>
-                                <input class="ew-input" type="email" id="ew-email" name="email" autocomplete="email" spellcheck="false" placeholder="you@example.com" required>
+                                <input class="ew-input" type="email" id="ew-email" name="email" autocomplete="email" spellcheck="false" placeholder="you@example.com" value="jordan@example" required aria-invalid="true" aria-describedby="ew-email-error">
+                                <p class="ew-error-text" id="ew-email-error">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/></svg>
+                                    Enter a full email address, like you@example.com.
+                                </p>
                             </div>
 
                             <div class="ew-field">
@@ -564,6 +568,12 @@
 
                         <div class="ew-actions">
                             <button class="ew-btn ew-btn-primary" type="submit">Send request</button>
+
+                            <!-- Loading state example: shown while the request is sending. -->
+                            <button class="ew-btn ew-btn-primary ew-btn-loading" type="submit" disabled>
+                                <span class="ew-spinner" aria-hidden="true"></span>
+                                Sending…
+                            </button>
                         </div>
                     </form>
                 </div>
