@@ -515,6 +515,60 @@
                 </div>
             </div>
         </section>
+
+        <!-- ==================== Lead form ==================== -->
+        <section class="playground-screen" aria-label="Lead form">
+            <p class="playground-label">Lead form</p>
+
+            <div class="ew">
+                <header class="ew-header">
+                    <h2 class="ew-title">Estimate your project</h2>
+                    <p class="ew-subtitle">Answer five quick questions to get a ballpark price range.</p>
+                </header>
+
+                <div class="ew-body">
+                    <!-- Static UI: widget.js will handle validation and sending in a later epic. -->
+                    <form class="ew-form" action="#" method="post" aria-labelledby="ew-form-title">
+                        <div class="ew-step-head">
+                            <h3 class="ew-question" id="ew-form-title">Get your exact quote</h3>
+                            <p class="ew-helper">Leave your details and we'll call you to book a free on-site visit.</p>
+                        </div>
+
+                        <div class="ew-field">
+                            <label class="ew-label" for="ew-name">Name</label>
+                            <input class="ew-input" type="text" id="ew-name" name="name" autocomplete="name" required>
+                        </div>
+
+                        <div class="ew-form-row">
+                            <div class="ew-field">
+                                <label class="ew-label" for="ew-email">Email</label>
+                                <input class="ew-input" type="email" id="ew-email" name="email" autocomplete="email" spellcheck="false" placeholder="you@example.com" required>
+                            </div>
+
+                            <div class="ew-field">
+                                <label class="ew-label" for="ew-phone">Phone <span class="ew-optional">(optional)</span></label>
+                                <input class="ew-input" type="tel" id="ew-phone" name="phone" autocomplete="tel">
+                            </div>
+                        </div>
+
+                        <div class="ew-field">
+                            <label class="ew-label" for="ew-message">Message <span class="ew-optional">(optional)</span></label>
+                            <textarea class="ew-input ew-textarea" id="ew-message" name="message" rows="4" placeholder="Anything we should know? The age of your home, must-haves, timing."></textarea>
+                        </div>
+
+                        <label class="ew-consent">
+                            <input class="ew-sr-only" type="checkbox" name="consent" required>
+                            <span class="ew-check-box" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                            <span>I agree to be contacted about my project</span>
+                        </label>
+
+                        <div class="ew-actions">
+                            <button class="ew-btn ew-btn-primary" type="submit">Send request</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
     </main>
 </body>
 </html>

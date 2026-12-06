@@ -776,6 +776,115 @@
   gap: var(--ew-space-3);
 }
 
+/* ---- Lead form ------------------------------------------------------------------------------ */
+
+.ew-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ew-space-4);
+}
+
+.ew-form > .ew-step-head {
+  margin-bottom: var(--ew-space-1);
+}
+
+.ew-form > .ew-actions {
+  margin-top: var(--ew-space-2);
+}
+
+.ew-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ew-space-4);
+}
+
+.ew-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ew-space-2);
+  min-width: 0;
+}
+
+.ew-label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ew-optional {
+  font-weight: 400;
+  color: var(--ew-text-muted);
+}
+
+.ew-input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: var(--ew-space-3) var(--ew-space-4);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--ew-text);
+  background: var(--ew-surface);
+  border: 1px solid var(--ew-border-strong);
+  border-radius: calc(var(--ew-radius) * 0.625);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ew-input::placeholder {
+  color: var(--ew-text-muted);
+  opacity: 0.75;
+}
+
+.ew-input:hover {
+  border-color: var(--ew-text-muted);
+}
+
+.ew-input:focus-visible {
+  border-color: var(--ew-accent);
+  outline: 2px solid var(--ew-accent);
+  outline-offset: 0;
+}
+
+.ew-textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+/* Consent checkbox: reuses the .ew-check-box square from the extras step. */
+.ew-consent {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ew-space-3);
+  min-height: 44px;
+  padding-block: var(--ew-space-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.ew-consent:hover input:not(:checked) + .ew-check-box {
+  border-color: var(--ew-text-muted);
+}
+
+.ew-consent input:checked + .ew-check-box {
+  border-color: var(--ew-accent);
+}
+
+.ew-consent input:checked + .ew-check-box svg {
+  opacity: 1;
+  transform: none;
+}
+
+.ew-consent input:focus-visible + .ew-check-box {
+  outline: 2px solid var(--ew-accent);
+  outline-offset: 2px;
+}
+
 /* ---- Small screens ----------------------------------------------------------------- */
 
 @media (max-width: 480px) {
@@ -803,6 +912,10 @@
 
   .ew-summary-row {
     grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+
+  .ew-form-row {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .ew-options {
