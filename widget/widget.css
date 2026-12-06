@@ -33,6 +33,7 @@
   /* Derived from the tokens above. Change the tokens, not these. */
   --ew-radius-full: calc(var(--ew-radius) * 100);
   --ew-border-strong: color-mix(in srgb, var(--ew-text-muted) 65%, var(--ew-surface));
+  --ew-accent-tint: color-mix(in srgb, var(--ew-accent) 7%, var(--ew-surface));
 
   box-sizing: border-box;
   font-family: var(--ew-font);
@@ -244,6 +245,152 @@
   border-top: 1px solid var(--ew-border);
 }
 
+/* ---- Helpers ------------------------------------------------------------------------ */
+
+/* Hides content visually but keeps it for screen readers and keyboard focus. */
+.ew-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Steps ----------------------------------------------------------------------------- */
+
+.ew-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ew-space-5);
+}
+
+.ew-step-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ew-space-1);
+}
+
+.ew-question {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ew-helper {
+  font-size: 0.9375rem;
+  color: var(--ew-text-muted);
+}
+
+/* ---- Option cards (radio) ---------------------------------------------------------------- */
+
+.ew-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ew-space-3);
+}
+
+.ew-choice {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.ew-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ew-space-1);
+  height: 100%;
+  min-height: 44px;
+  padding: var(--ew-space-4);
+  padding-right: var(--ew-space-6);
+  background: var(--ew-surface);
+  border: 1px solid var(--ew-border);
+  border-radius: calc(var(--ew-radius) * 0.75);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.ew-card-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--ew-space-2);
+  color: var(--ew-accent);
+  background: var(--ew-bg);
+  border-radius: calc(var(--ew-radius) * 0.5);
+  transition: background-color 150ms ease;
+}
+
+.ew-card-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ew-card-label {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ew-card-desc {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--ew-text-muted);
+}
+
+/* Radio indicator in the top-right corner */
+.ew-card-check {
+  position: absolute;
+  top: var(--ew-space-4);
+  right: var(--ew-space-4);
+  width: 20px;
+  height: 20px;
+  background: var(--ew-surface);
+  border: 1.5px solid var(--ew-border-strong);
+  border-radius: 50%;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.ew-choice:hover input:not(:checked) + .ew-card {
+  border-color: var(--ew-border-strong);
+}
+
+.ew-choice input:checked + .ew-card {
+  background: var(--ew-accent-tint);
+  border-color: var(--ew-accent);
+  box-shadow: inset 0 0 0 1px var(--ew-accent);
+}
+
+.ew-choice input:checked + .ew-card .ew-card-icon {
+  background: var(--ew-surface);
+}
+
+.ew-choice input:checked + .ew-card .ew-card-check {
+  border-color: var(--ew-accent);
+  box-shadow: inset 0 0 0 4px var(--ew-surface);
+  background: var(--ew-accent);
+}
+
+.ew-choice input:focus-visible + .ew-card {
+  outline: 2px solid var(--ew-accent);
+  outline-offset: 2px;
+}
+
 /* ---- Small screens ----------------------------------------------------------------- */
 
 @media (max-width: 480px) {
@@ -258,6 +405,31 @@
 
   .ew-footer .ew-btn {
     width: 100%;
+  }
+
+  .ew-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Cards with an icon put it beside the text to save height. */
+  .ew-card:has(.ew-card-icon) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 var(--ew-space-3);
+    align-items: center;
+  }
+
+  .ew-card-icon {
+    grid-row: span 2;
+    margin-bottom: 0;
+  }
+
+  .ew-card-label {
+    align-self: end;
+  }
+
+  .ew-card-desc {
+    align-self: start;
   }
 }
 
