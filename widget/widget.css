@@ -294,6 +294,16 @@
   gap: var(--ew-space-3);
 }
 
+.ew-options-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 640px) {
+  .ew-options-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .ew-choice {
   position: relative;
   display: block;
@@ -540,11 +550,11 @@
     margin-bottom: 0;
   }
 
-  .ew-card-label {
+  .ew-card-icon ~ .ew-card-label {
     align-self: end;
   }
 
-  .ew-card-desc {
+  .ew-card-icon ~ .ew-card-desc {
     align-self: start;
   }
 }
