@@ -1,10 +1,11 @@
 # Image list
 
-Every image on the site is a local placeholder with its **final filename and size**.
-To use a real image, export it as JPG at the size below, give it the same filename,
-and drop it into this folder. No code changes are needed.
+Every image is a real photo at its **final filename and size**: Unsplash stock photos plus
+three AI-generated "before" images (see "Image sources" and "Photo credits" at the end).
+To swap an image, export it as JPG at the size below, give it the same filename and drop it
+into this folder, then update its alt text (and gallery title) to match what the photo shows.
 
-**Export tips:** JPG at quality 75–82, sRGB, and ideally under 350 KB each (hero under 500 KB).
+**Export tips:** JPG at quality ~80, sRGB, metadata stripped, under 350 KB each (hero under 500 KB).
 Before and after images should share the same camera angle so the comparison slider lines up.
 
 ## Shared style (add this to the start of every prompt)
@@ -56,15 +57,15 @@ Each pair must use the **same camera angle and framing**.
 | File | Size | Ratio | Title in gallery | Prompt |
 |---|---|---|---|---|
 | `gallery-kitchen-01.jpg` | 1600 × 1200 | 4:3 | Alder Street Kitchen | Two-tone kitchen: deep green lower cabinets, white oak uppers, a marble-look quartz island and brass hardware. |
-| `gallery-kitchen-02.jpg` | 1600 × 1200 | 4:3 | Hawthorne Bungalow Kitchen | A compact craftsman bungalow kitchen with cream shaker cabinets, a fireclay farmhouse sink and a patterned cement tile floor. |
+| `gallery-kitchen-02.jpg` | 1600 × 1200 | 4:3 | Hawthorne Farmhouse Kitchen | A compact craftsman bungalow kitchen with cream shaker cabinets, a fireclay farmhouse sink and a patterned cement tile floor. |
 | `gallery-kitchen-03.jpg` | 1600 × 1200 | 4:3 | Willow Creek Kitchen | Open-plan kitchen with a walnut island, black steel windows, a plaster range hood and pendant lights over the island. |
-| `gallery-bathroom-01.jpg` | 1600 × 1200 | 4:3 | Oak Hollow Primary Bath | Primary bathroom with a curbless shower, warm stone tile and a floating walnut vanity (can be a different angle of the featured project). |
+| `gallery-bathroom-01.jpg` | 1600 × 1200 | 4:3 | Aspen Court Primary Bath | Primary bathroom with a curbless shower, warm stone tile and a floating walnut vanity (can be a different angle of the featured project). |
 | `gallery-bathroom-02.jpg` | 1600 × 1200 | 4:3 | Juniper Guest Bath | Small guest bathroom with terracotta square tile, a round mirror, a wall-mounted aged brass faucet and a small window. |
-| `gallery-bathroom-03.jpg` | 1600 × 1200 | 4:3 | Fernhill Family Bath | Family bathroom with a tub and shower combo, sage green subway tile, a double vanity and kids' towels on hooks. |
-| `gallery-basement-01.jpg` | 1600 × 1200 | 4:3 | Cedar Lane Basement | Basement family room with a wet bar, built-in media wall and warm lighting (a different angle of the featured project). |
-| `gallery-basement-02.jpg` | 1600 × 1200 | 4:3 | Riverview Guest Suite | Basement guest bedroom with an egress window, linen bedding, a wood-paneled accent wall and a reading lamp. |
-| `gallery-basement-03.jpg` | 1600 × 1200 | 4:3 | Larch Street Studio | Basement home office with a built-in oak desk, open shelving full of books, soft task lighting and a plant. |
-| `gallery-addition-01.jpg` | 1600 × 1200 | 4:3 | Garden Room Addition | Single-story garden room addition with floor-to-ceiling windows and a vaulted wood ceiling, viewed from the garden at golden hour. |
+| `gallery-bathroom-03.jpg` | 1600 × 1200 | 4:3 | Birchwood Spa Bath | Family bathroom with a tub and shower combo, sage green subway tile, a double vanity and kids' towels on hooks. |
+| `gallery-basement-01.jpg` | 1600 × 1200 | 4:3 | Linden Avenue Lounge | Basement family room with a wet bar, built-in media wall and warm lighting (a different angle of the featured project). |
+| `gallery-basement-02.jpg` | 1600 × 1200 | 4:3 | Riverview Game Room | Basement guest bedroom with an egress window, linen bedding, a wood-paneled accent wall and a reading lamp. |
+| `gallery-basement-03.jpg` | 1600 × 1200 | 4:3 | Larch Street Home Office | Basement home office with a built-in oak desk, open shelving full of books, soft task lighting and a plant. |
+| `gallery-addition-01.jpg` | 1600 × 1200 | 4:3 | Elm Court Screened Porch | Single-story garden room addition with floor-to-ceiling windows and a vaulted wood ceiling, viewed from the garden at golden hour. |
 | `gallery-addition-02.jpg` | 1600 × 1200 | 4:3 | Craftsman Second Story | Exterior of a craftsman home with a seamlessly matched second-story addition, new dormers, cedar shingles and a front porch. |
 | `gallery-addition-03.jpg` | 1600 × 1200 | 4:3 | Primary Suite Bump-Out | Bright primary bedroom in a new bump-out with a built-in window seat, board-and-batten walls and linen curtains. |
 
@@ -73,3 +74,56 @@ Each pair must use the **same camera angle and framing**.
 | File | Size | Ratio | Used on | Prompt |
 |---|---|---|---|---|
 | `portal-login.jpg` | 1200 × 1600 | 3:4 portrait | Portal login (right panel, dark gradient on top) | Close-up of a craftsperson's hands fitting a white oak cabinet door in a half-finished kitchen, wood shavings, a pencil and tape measure on the counter, warm side light, moody and darker at the bottom for overlaid text. Hands only, no face. |
+
+## Image sources
+
+The prompts above describe the original brief. The alt text in the HTML describes what each
+image actually shows. **Stock** = Unsplash photo (Unsplash License). **AI** = AI-generated.
+
+| File | Type | Source | Notes |
+|---|---|---|---|
+| `hero-kitchen.jpg` | Stock | Jakob Owens | A "Kinfolk" book on the counter is small but legible; it can't be cropped out of the portrait frame |
+| `og-image.jpg` | Stock | Zac Gudakov | 1200 × 630 crop of `project-maple-kitchen-after.jpg` |
+| `project-maple-kitchen-before.jpg` | AI | — | Same framing as the after photo |
+| `project-maple-kitchen-after.jpg` | Stock | Zac Gudakov | |
+| `project-oak-bath-before.jpg` | AI | — | Same framing as the after photo |
+| `project-oak-bath-after.jpg` | Stock | Lotus Design N Print | |
+| `project-cedar-basement-before.jpg` | AI | — | Same framing as the after photo |
+| `project-cedar-basement-after.jpg` | Stock | Franco Debartolo | Martini and whisky labels on the bar shelves can't be cropped without losing the bar |
+| `service-kitchen.jpg` | Stock | Decima Athens | Same photo as `gallery-kitchen-01`, different crop |
+| `service-bathroom.jpg` | Stock (3D render) | Murad Kerimli | Same image as `gallery-bathroom-03`, tighter crop |
+| `service-basement.jpg` | Stock | Point3D Commercial Imaging Ltd | Small washer/dryer logos, not legible at this size |
+| `service-addition.jpg` | Stock | Clay Banks | |
+| `gallery-kitchen-01.jpg` | Stock | Decima Athens | |
+| `gallery-kitchen-02.jpg` | Stock | Clay Banks | |
+| `gallery-kitchen-03.jpg` | Stock (3D render) | Alina Tramontana | |
+| `gallery-bathroom-01.jpg` | Stock | Steven Ungermann | Cropped to remove a box with a designer logo |
+| `gallery-bathroom-02.jpg` | Stock | Phil Hearing | Cropped below a hanging photo with a face |
+| `gallery-bathroom-03.jpg` | Stock (3D render) | Murad Kerimli | |
+| `gallery-basement-01.jpg` | Stock | Smart Renovations | Cropped to remove the company watermark and a vintage film poster |
+| `gallery-basement-02.jpg` | Stock | Clay Banks | |
+| `gallery-basement-03.jpg` | Stock | Clay Banks | Cropped to the desk, lamp and window; bookcase with game boxes removed |
+| `gallery-addition-01.jpg` | Stock | Point3D Commercial Imaging Ltd | Cropped to remove a wall sign |
+| `gallery-addition-02.jpg` | Stock | Roger Starnes Sr | |
+| `gallery-addition-03.jpg` | Stock (3D render) | Marcel Strauss | |
+| `portal-login.jpg` | Stock | Chandler Cruttenden | Hands only |
+
+## Photo credits
+
+Stock photos from [Unsplash](https://unsplash.com), by:
+
+- Alina Tramontana
+- Chandler Cruttenden
+- Clay Banks
+- Decima Athens
+- Franco Debartolo
+- Jakob Owens
+- Lotus Design N Print
+- Marcel Strauss
+- Murad Kerimli
+- Phil Hearing
+- Point3D Commercial Imaging Ltd
+- Roger Starnes Sr
+- Smart Renovations
+- Steven Ungermann
+- Zac Gudakov
