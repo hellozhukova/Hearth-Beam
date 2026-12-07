@@ -29,12 +29,25 @@ create table if not exists public.leads (
   status        text        not null default 'new'
                             check (status in ('new', 'contacted', 'won', 'lost')),
   notes         text        check (char_length(notes) <= 2000),
+  answers       jsonb,
 
   constraint leads_estimate_range_valid
-    check (estimate_min is null or estimate_max is null or estimate_min <= estimate_max)
+    check (estimate_min is null or estimate_max is null or estimate_min <= estimate_max),
+  constraint leads_answers_valid
+    check (answers is null or (jsonb_typeof(answers) = 'object' and pg_column_size(answers) <= 4096))
 );
 
+-- Upgrades a table created before the answers column existed
+-- (same as supabase/migrations/002_lead_answers.sql).
+alter table public.leads add column if not exists answers jsonb;
+alter table public.leads drop constraint if exists leads_answers_valid;
+alter table public.leads
+  add constraint leads_answers_valid
+  check (answers is null or (jsonb_typeof(answers) = 'object' and pg_column_size(answers) <= 4096));
+
 comment on table public.leads is 'Estimate requests and enquiries submitted from the public website.';
+comment on column public.leads.notes is 'Message the visitor wrote in the estimate form.';
+comment on column public.leads.answers is 'Estimate widget answers keyed by step id (see widget/configs/hearth-and-beam.js).';
 
 create index if not exists leads_created_at_idx on public.leads (created_at desc);
 create index if not exists leads_status_idx     on public.leads (status);
@@ -49,7 +62,7 @@ alter table public.leads enable row level security;
 -- status always come from the defaults.
 revoke all on table public.leads from anon, authenticated;
 
-grant insert (name, email, phone, service, estimate_min, estimate_max, notes)
+grant insert (name, email, phone, service, estimate_min, estimate_max, notes, answers)
   on table public.leads to anon, authenticated;
 
 grant select, update on table public.leads to authenticated;
@@ -82,15 +95,18 @@ create policy "Staff can update leads"
 -- No DELETE policy: deletes through the API are denied for everyone.
 
 -- ---------------------------------------------------------------------------
--- Inserting from the public site (for the future estimate widget)
+-- Inserting from the public site (js/estimate-submit.js does this)
 --
 -- Visitors can't SELECT, so don't ask for the inserted row back:
 --
 --   await supabase.from('leads').insert({ name, email, phone, service,
---     estimate_min, estimate_max, notes });          // ✅ works
+--     estimate_min, estimate_max, notes, answers });  // ✅ works
 --
 --   await supabase.from('leads').insert({...}).select(); // ❌ fails for anon
 -- ---------------------------------------------------------------------------
+
+-- Make the API (PostgREST) see schema changes right away.
+notify pgrst, 'reload schema';
 
 -- ---------------------------------------------------------------------------
 -- Optional: sample rows for testing the portal (uncomment to use)

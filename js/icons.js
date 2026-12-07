@@ -7,6 +7,7 @@
 const PATHS = {
   arrow: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
   arrowLeft: '<path d="M19 12H5"/><path d="m11 18-6-6 6-6"/>',
+  chevronDown: '<path d="m6 9 6 6 6-6"/>',
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
   phone:

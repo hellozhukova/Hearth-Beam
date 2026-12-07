@@ -1,615 +1,273 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Widget playground</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estimate widget playground</title>
+  <meta name="robots" content="noindex">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="widget.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap">
 
-    <style>
-        body {
-            margin: 0;
-            padding: 48px 16px;
-            background: #EDEBE7;
-            font-family: system-ui, sans-serif;
-        }
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
-        .playground-title {
-            margin: 0 0 32px;
-            font-size: 14px;
-            font-weight: 600;
-            text-align: center;
-            color: #6B655E;
-        }
+    body {
+      margin: 0;
+      padding: 40px 16px 64px;
+      background: #EDEBE7;
+      color: #2F2B27;
+      font: 15px/1.5 system-ui, sans-serif;
+    }
 
-        .playground {
-            max-width: 720px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 48px;
-        }
+    .playground {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      gap: 32px;
+    }
 
-        .playground-screen {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
+    .intro {
+      max-width: 46rem;
+    }
 
-        .playground-label {
-            margin: 0;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: #6B655E;
-        }
-    </style>
+    .intro h1 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+    }
+
+    .intro p {
+      margin: 0 0 8px;
+      color: #5F5851;
+    }
+
+    code {
+      font-size: 0.875em;
+      padding: 0.1em 0.35em;
+      background: rgb(0 0 0 / 0.06);
+      border-radius: 4px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      align-items: center;
+      padding: 12px 16px;
+      background: #F7F6F3;
+      border: 1px solid #DAD6D0;
+      border-radius: 10px;
+    }
+
+    .controls label {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .controls input {
+      width: 18px;
+      height: 18px;
+      accent-color: #2F2B27;
+    }
+
+    .demos {
+      display: grid;
+      gap: 40px;
+      align-items: start;
+    }
+
+    @media (min-width: 1100px) {
+      .demos {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .demo {
+      display: grid;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .demo h2 {
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6B655E;
+    }
+
+    .demo p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: #6B655E;
+    }
+
+    /* Instance 1: Hearth & Beam. Default tokens; the font comes from this wrapper. */
+    .demo-hearth {
+      font-family: 'Instrument Sans', system-ui, sans-serif;
+    }
+
+    /* Instance 2: a different business, themed with tokens only. */
+    .demo-cleaning {
+      --ew-bg: #EDF5F3;
+      --ew-surface: #FFFFFF;
+      --ew-text: #15302B;
+      --ew-text-muted: #4A5F5A;
+      --ew-border: #D3E2DE;
+      --ew-accent: #0F766E;
+      --ew-accent-hover: #0B5A54;
+      --ew-accent-contrast: #FFFFFF;
+      --ew-error: #B42318;
+      --ew-radius: 8px;
+      font-family: 'Manrope', system-ui, sans-serif;
+    }
+
+    .log {
+      display: grid;
+      gap: 8px;
+    }
+
+    .log-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .log h2 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .log button {
+      min-height: 44px;
+      padding: 0 16px;
+      font: inherit;
+      background: #F7F6F3;
+      border: 1px solid #DAD6D0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .log ol {
+      max-height: 320px;
+      margin: 0;
+      padding: 12px 16px;
+      overflow: auto;
+      font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+      list-style: none;
+      background: #1F1B18;
+      color: #E9E4DE;
+      border-radius: 10px;
+    }
+
+    .log li {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .log li span {
+      color: #C9A27E;
+    }
+
+    .log li:empty::before,
+    .log ol:empty::before {
+      content: "Events will appear here as you use the widgets.";
+      color: #9C948C;
+    }
+
+    :focus-visible {
+      outline: 3px solid #2F2B27;
+      outline-offset: 2px;
+    }
+  </style>
+
+  <script type="module">
+    import './estimate-widget.js';
+    import hearthAndBeam from './configs/hearth-and-beam.js';
+
+    const failToggle = document.querySelector('#fail-next');
+
+    // Demo adapter: nothing is sent anywhere. The lead is logged to the console.
+    const logLead = async (lead) => {
+      await new Promise((resolve) => setTimeout(resolve, 700));
+      if (failToggle.checked) {
+        failToggle.checked = false;
+        throw new Error('Simulated network error (playground toggle)');
+      }
+      console.log(`[playground] lead from ${lead.widget}`, lead);
+    };
+
+    // 1. Config object from JS, with onSubmit inside it.
+    document.querySelector('#demo-hearth').config = { ...hearthAndBeam, onSubmit: logLead };
+
+    // 2. Config from a JSON URL (the config attribute); the submit function is set separately.
+    document.querySelector('#demo-cleaning').submitHandler = logLead;
+
+    // Event log: what an analytics integration would listen to.
+    const list = document.querySelector('#event-log');
+    const summarize = (name, d) => {
+      if (name === 'ew:step') return d.screen === 'step' ? `step ${d.stepIndex + 1}/${d.totalSteps} "${d.step}"` : `screen "${d.screen}"`;
+      if (name === 'ew:result') return `${d.min}–${d.max} ${d.currency} ${JSON.stringify(d.answers)}`;
+      if (name === 'ew:submit') return `${d.lead.name} <${d.lead.email}> ${d.lead.estimate_min}–${d.lead.estimate_max}`;
+      if (name === 'ew:error') return `${d.type}: ${d.message}`;
+      return '';
+    };
+    for (const name of ['ew:step', 'ew:result', 'ew:submit', 'ew:error']) {
+      document.addEventListener(name, (event) => {
+        const item = document.createElement('li');
+        const time = new Date().toLocaleTimeString([], { hour12: false });
+        item.innerHTML = `<span>${time} ${event.target.id} ${name}</span> `;
+        item.append(summarize(name, event.detail));
+        list.prepend(item);
+        while (list.children.length > 60) list.lastElementChild.remove();
+      });
+    }
+    document.querySelector('#clear-log').addEventListener('click', () => list.replaceChildren());
+  </script>
 </head>
 <body>
-    <h1 class="playground-title">Widget playground</h1>
-
-    <main class="playground">
-        <!-- ==================== Shell ==================== -->
-        <section class="playground-screen" aria-label="Shell">
-            <p class="playground-label">Shell</p>
-
-            <div class="ew">
-                <header class="ew-header">
-                    <h2 class="ew-title">Estimate your project</h2>
-                    <p class="ew-subtitle">Answer five quick questions to get a ballpark price range.</p>
-                </header>
-
-                <div class="ew-progress">
-                    <div class="ew-progress-meta">
-                        <p class="ew-progress-label">Step 1 of 5</p>
-                        <p class="ew-progress-step">Service</p>
-                    </div>
-                    <div class="ew-progress-track" role="progressbar" aria-label="Estimate progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" aria-valuetext="Step 1 of 5">
-                        <span class="ew-progress-bar" style="width: 20%"></span>
-                    </div>
-                </div>
-
-                <div class="ew-body">
-                    <p class="ew-placeholder">Step content goes here</p>
-                </div>
-
-                <footer class="ew-footer">
-                    <button class="ew-btn ew-btn-secondary" type="button" disabled>
-                        <svg class="ew-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
-                        Back
-                    </button>
-                    <button class="ew-btn ew-btn-primary" type="button">
-                        Next
-                        <svg class="ew-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-                    </button>
-                </footer>
-            </div>
-        </section>
-
-        <!-- ==================== Step 1 · Service ==================== -->
-        <section class="playground-screen" aria-label="Step 1 · Service">
-            <p class="playground-label">Step 1 · Service</p>
-
-            <div class="ew">
-                <header class="ew-header">
-                    <h2 class="ew-title">Estimate your project</h2>
-                    <p class="ew-subtitle">Answer five quick questions to get a ballpark price range.</p>
-                </header>
-
-                <div class="ew-progress">
-                    <div class="ew-progress-meta">
-                        <p class="ew-progress-label">Step 1 of 5</p>
-                        <p class="ew-progress-step">Service</p>
-                    </div>
-                    <div class="ew-progress-track" role="progressbar" aria-label="Estimate progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" aria-valuetext="Step 1 of 5">
-                        <span class="ew-progress-bar" style="width: 20%"></span>
-                    </div>
-                </div>
-
-                <div class="ew-body">
-                    <div class="ew-step">
-                        <div class="ew-step-head">
-                            <h3 class="ew-question" id="ew-service-question">What are you renovating?</h3>
-                            <p class="ew-helper" id="ew-service-helper">Pick the project that fits best. You can change it later.</p>
-                        </div>
-
-                        <div class="ew-options" role="radiogroup" aria-labelledby="ew-service-question" aria-describedby="ew-service-helper">
-                            <label class="ew-choice">
-                                <input class="ew-sr-only" type="radio" name="ew-service" value="kitchen" checked>
-                                <span class="ew-card">
-                                    <span class="ew-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11h16v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-4z"/><path d="M2.5 11h19"/><path d="M10 8h4"/><path d="M9.5 3.5c0 1 .8 1.3.8 2.3M14 3.5c0 1 .8 1.3.8 2.3"/></svg></span>
-                                    <span class="ew-card-label">Kitchen</span>
-                                    <span class="ew-card-desc">Cabinets, counters and layout changes</span>
-                                    <span class="ew-card-check" aria-hidden="true"></span>
-                                </span>
-                            </label>
-
-                            <label class="ew-choice">
-                                <input class="ew-sr-only" type="radio" name="ew-service" value="bathroom">
-                                <span class="ew-card">
-                                    <span class="ew-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h18v1.5A5.5 5.5 0 0 1 15.5 19h-7A5.5 5.5 0 0 1 3 13.5V12z"/><path d="M6 12V6.5A2.5 2.5 0 0 1 8.5 4c1.2 0 2.2.8 2.4 2"/><path d="M9.5 7.5h3"/><path d="m7 19-1 2M17 19l1 2"/></svg></span>
-                                    <span class="ew-card-label">Bathroom</span>
-                                    <span class="ew-card-desc">Showers, tubs, tile and vanities</span>
-                                    <span class="ew-card-check" aria-hidden="true"></span>
-                                </span>
-                            </label>
-
-                            <label class="ew-choice">
-                                <input class="ew-sr-only" type="radio" name="ew-service" value="basement">
-                                <span class="ew-card">
-                                    <span class="ew-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20h18"/><path d="M20 4h-4v4h-4v4H8v4H4"/></svg></span>
-                                    <span class="ew-card-label">Basement</span>
-                                    <span class="ew-card-desc">Family rooms, guest suites and offices</span>
-                                    <span class="ew-card-check" aria-hidden="true"></span>
-                                </span>
-                            </label>
-
-                            <label class="ew-choice">
-                                <input class="ew-sr-only" type="radio" name="ew-service" value="addition">
-                                <span class="ew-card">
-                                    <span class="ew-card-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 11 5l8 6.5"/><path d="M5 10v10h8"/><path d="M18 14v7M14.5 17.5h7"/></svg></span>
-                                    <span class="ew-card-label">Addition</span>
-                                    <span class="ew-card-desc">New rooms, bump-outs and second stories</span>
-                                    <span class="ew-card-check" aria-hidden="true"></span>
-                                </span>
-                            </label>
-                        </div>
-                    </div>
-                </div>
-
-                <footer class="ew-footer">
-                    <button class="ew-btn ew-btn-secondary" type="button" disabled>
-                        <svg class="ew-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
-                        Back
-                    </button>
-                    <button class="ew-btn ew-btn-primary" type="button">
-                        Next
-                        <svg class="ew-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-                    </button>
-                </footer>
-            </div>
-        </section>
-
-        <!-- ==================== Step 2 · Size ==================== -->
-        <section class="playground-screen" aria-label="Step 2 · Size">
-            <p class="playground-label">Step 2 · Size</p>
-
-            <div class="ew">
-                <header class="ew-header">
-                    <h2 class="ew-title">Estimate your project</h2>
-                    <p class="ew-subtitle">Answer five quick questions to get a ballpark price range.</p>
-                </header>
-
-                <div class="ew-progress">
-                    <div class="ew-progress-meta">
-                        <p class="ew-progress-label">Step 2 of 5</p>
-                        <p class="ew-progress-step">Size</p>
-                    </div>
-                    <div class="ew-progress-track" role="progressbar" aria-label="Estimate progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-valuetext="Step 2 of 5">
-                        <span class="ew-progress-bar" style="width: 40%"></span>
-                    </div>
-                </div>
-
-                <div class="ew-body">
-                    <div class="ew-step">
-                        <div class="ew-step-head">
-                            <h3 class="ew-question" id="ew-size-question">How big is the space?</h3>
-                            <p class="ew-helper" id="ew-size-helper">A rough number is fine. A typical kitchen is 150 to 250 sq ft.</p>
-                        </div>
-
-                        <div class="ew-range">
-                            <label class="ew-range-label" for="ew-size">Approximate size</label>
-                            <output class="ew-range-value" for="ew-size">220 <span class="ew-range-unit">sq ft</span></output>
-                            <input class="ew-range-input" type="range" id="ew-size" name="ew-size" min="50" max="2000" step="10" value="220" aria-describedby="ew-size-helper" aria-valuetext="220 square feet" style="--ew-range-fill: 8.72%">
-                            <div class="ew-range-scale" aria-hidden="true">
-                                <span>50 sq ft</span>
-                                <span>2,000 sq ft</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <footer class="ew-footer">
-                    <button class="ew-btn ew-btn-secondary" type="button">
-                        <svg class="ew-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
-                        Back
-                    </button>
-                    <button class="ew-btn ew-btn-primary" type="button">
-                        Next
-                        <svg class="ew-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-                    </button>
-                </footer>
-            </div>
-        </section>
-
-        <!-- ==================== Step 3 · Finish level ==================== -->
-        <section class="playground-screen" aria-label="Step 3 · Finish level">
-            <p class="playground-label">Step 3 · Finish level</p>
-
-            <div class="ew">
-                <header class="ew-header">
-                    <h2 class="ew-title">Estimate your project</h2>
-                    <p class="ew-subtitle">Answer five quick questions to get a ballpark price range.</p>
-                </header>
-
-                <div class="ew-progress">
-                    <div class="ew-progress-meta">
-                        <p class="ew-progress-label">Step 3 of 5</p>
-                        <p class="ew-progress-step">Finish</p>
-                    </div>
-                    <div class="ew-progress-track" role="progressbar" aria-label="Estimate progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="Step 3 of 5">
-                        <span class="ew-progress-bar" style="width: 60%"></span>
-                    </div>
-                </div>
-
-                <div class="ew-body">
-                    <div class="ew-step">
-                        <div class="ew-step-head">
-                            <h3 class="ew-question" id="ew-finish-question">What finish level?</h3>
-                            <p class="ew-helper" id="ew-finish-helper">This sets the quality of materials and fixtures in your estimate.</p>
-                        </div>
-
-                        <div class="ew-options ew-options-3" role="radiogroup" aria-labelledby="ew-finish-question" aria-describedby="ew-finish-helper">
-                            <label class="ew-choice">
-                                <input class="ew-sr-only" type="radio" name="ew-finish" value="standard">
-                                <span class="ew-card">
-                                    <span class="ew-card-label">Standard</span>
-                                    <span class="ew-card-desc">Durable, good-value materials</span>
-                                    <span class="ew-card-check" aria-hidden="true"></span>
-                                </span>
-                            </label>
-
-                            <label class="ew-choice">
-                                <input class="ew-sr-only" type="radio" name="ew-finish" value="premium" checked>
-                                <span class="ew-card">
-                                    <span class="ew-card-label">Premium</span>
-                                    <span class="ew-card-desc">Upgraded materials and details</span>
-                                    <span class="ew-card-check" aria-hidden="true"></span>
-                                </span>
-                            </label>
-
-                            <label class="ew-choice">
-                                <input class="ew-sr-only" type="radio" name="ew-finish" value="luxury">
-                                <span class="ew-card">
-                                    <span class="ew-card-label">Luxury</span>
-                                    <span class="ew-card-desc">Top-tier, fully custom finishes</span>
-                                    <span class="ew-card-check" aria-hidden="true"></span>
-                                </span>
-                            </label>
-                        </div>
-                    </div>
-                </div>
-
-                <footer class="ew-footer">
-                    <button class="ew-btn ew-btn-secondary" type="button">
-                        <svg class="ew-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
-                        Back
-                    </button>
-                    <button class="ew-btn ew-btn-primary" type="button">
-                        Next
-                        <svg class="ew-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-                    </button>
-                </footer>
-            </div>
-        </section>
-
-        <!-- ==================== Step 4 · Extras ==================== -->
-        <section class="playground-screen" aria-label="Step 4 · Extras">
-            <p class="playground-label">Step 4 · Extras</p>
-
-            <div class="ew">
-                <header class="ew-header">
-                    <h2 class="ew-title">Estimate your project</h2>
-                    <p class="ew-subtitle">Answer five quick questions to get a ballpark price range.</p>
-                </header>
-
-                <div class="ew-progress">
-                    <div class="ew-progress-meta">
-                        <p class="ew-progress-label">Step 4 of 5</p>
-                        <p class="ew-progress-step">Extras</p>
-                    </div>
-                    <div class="ew-progress-track" role="progressbar" aria-label="Estimate progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" aria-valuetext="Step 4 of 5">
-                        <span class="ew-progress-bar" style="width: 80%"></span>
-                    </div>
-                </div>
-
-                <div class="ew-body">
-                    <div class="ew-step">
-                        <div class="ew-step-head">
-                            <h3 class="ew-question" id="ew-extras-question">Any extras?</h3>
-                            <p class="ew-helper" id="ew-extras-helper">Choose all that apply, or skip this step.</p>
-                        </div>
-
-                        <div class="ew-options" role="group" aria-labelledby="ew-extras-question" aria-describedby="ew-extras-helper">
-                            <label class="ew-check">
-                                <input class="ew-sr-only" type="checkbox" name="ew-extras" value="flooring" checked>
-                                <span class="ew-check-row">
-                                    <span class="ew-check-box" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
-                                    <span class="ew-check-text">
-                                        <span class="ew-check-label">New flooring</span>
-                                        <span class="ew-check-desc">Tile, hardwood or vinyl plank</span>
-                                    </span>
-                                </span>
-                            </label>
-
-                            <label class="ew-check">
-                                <input class="ew-sr-only" type="checkbox" name="ew-extras" value="lighting">
-                                <span class="ew-check-row">
-                                    <span class="ew-check-box" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
-                                    <span class="ew-check-text">
-                                        <span class="ew-check-label">Lighting upgrade</span>
-                                        <span class="ew-check-desc">Recessed, pendant and under-cabinet</span>
-                                    </span>
-                                </span>
-                            </label>
-
-                            <label class="ew-check">
-                                <input class="ew-sr-only" type="checkbox" name="ew-extras" value="plumbing">
-                                <span class="ew-check-row">
-                                    <span class="ew-check-box" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
-                                    <span class="ew-check-text">
-                                        <span class="ew-check-label">Plumbing relocation</span>
-                                        <span class="ew-check-desc">Move sinks, toilets or showers</span>
-                                    </span>
-                                </span>
-                            </label>
-
-                            <label class="ew-check">
-                                <input class="ew-sr-only" type="checkbox" name="ew-extras" value="permits" checked>
-                                <span class="ew-check-row">
-                                    <span class="ew-check-box" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
-                                    <span class="ew-check-text">
-                                        <span class="ew-check-label">Permit handling</span>
-                                        <span class="ew-check-desc">We file and track city permits</span>
-                                    </span>
-                                </span>
-                            </label>
-                        </div>
-                    </div>
-                </div>
-
-                <footer class="ew-footer">
-                    <button class="ew-btn ew-btn-secondary" type="button">
-                        <svg class="ew-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
-                        Back
-                    </button>
-                    <button class="ew-btn ew-btn-primary" type="button">
-                        Next
-                        <svg class="ew-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-                    </button>
-                </footer>
-            </div>
-        </section>
-
-        <!-- ==================== Step 5 · Timeline ==================== -->
-        <section class="playground-screen" aria-label="Step 5 · Timeline">
-            <p class="playground-label">Step 5 · Timeline</p>
-
-            <div class="ew">
-                <header class="ew-header">
-                    <h2 class="ew-title">Estimate your project</h2>
-                    <p class="ew-subtitle">Answer five quick questions to get a ballpark price range.</p>
-                </header>
-
-                <div class="ew-progress">
-                    <div class="ew-progress-meta">
-                        <p class="ew-progress-label">Step 5 of 5</p>
-                        <p class="ew-progress-step">Timeline</p>
-                    </div>
-                    <div class="ew-progress-track" role="progressbar" aria-label="Estimate progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="Step 5 of 5">
-                        <span class="ew-progress-bar" style="width: 100%"></span>
-                    </div>
-                </div>
-
-                <div class="ew-body">
-                    <div class="ew-step">
-                        <div class="ew-step-head">
-                            <h3 class="ew-question" id="ew-timeline-question">When do you want to start?</h3>
-                        </div>
-
-                        <div class="ew-pills-wrap">
-                            <div class="ew-pills" role="radiogroup" aria-labelledby="ew-timeline-question" aria-describedby="ew-timeline-helper">
-                                <label class="ew-pill-choice">
-                                    <input class="ew-sr-only" type="radio" name="ew-timeline" value="flexible">
-                                    <span class="ew-pill">Flexible <span class="ew-pill-meta">3+ months</span></span>
-                                </label>
-
-                                <label class="ew-pill-choice">
-                                    <input class="ew-sr-only" type="radio" name="ew-timeline" value="standard" checked>
-                                    <span class="ew-pill">Standard <span class="ew-pill-meta">1–3 months</span></span>
-                                </label>
-
-                                <label class="ew-pill-choice">
-                                    <input class="ew-sr-only" type="radio" name="ew-timeline" value="urgent">
-                                    <span class="ew-pill">Urgent <span class="ew-pill-meta">within 2 weeks</span></span>
-                                </label>
-                            </div>
-
-                            <p class="ew-helper" id="ew-timeline-helper">An urgent start may cost more: crews and materials have to be rescheduled to begin sooner.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <footer class="ew-footer">
-                    <button class="ew-btn ew-btn-secondary" type="button">
-                        <svg class="ew-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
-                        Back
-                    </button>
-                    <button class="ew-btn ew-btn-primary" type="button">
-                        Next
-                        <svg class="ew-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-                    </button>
-                </footer>
-            </div>
-        </section>
-
-        <!-- ==================== Result ==================== -->
-        <section class="playground-screen" aria-label="Result">
-            <p class="playground-label">Result</p>
-
-            <div class="ew">
-                <header class="ew-header">
-                    <h2 class="ew-title">Estimate your project</h2>
-                    <p class="ew-subtitle">Answer five quick questions to get a ballpark price range.</p>
-                </header>
-
-                <div class="ew-body">
-                    <div class="ew-result">
-                        <div class="ew-price-panel">
-                            <h3 class="ew-question">Your estimated range</h3>
-                            <p class="ew-price"><span>$38,000</span> <span aria-hidden="true">–</span><span class="ew-sr-only">to</span> <span>$46,000</span></p>
-                        </div>
-
-                        <dl class="ew-summary">
-                            <div class="ew-summary-row">
-                                <dt class="ew-summary-term">Service</dt>
-                                <dd class="ew-summary-value">
-                                    <span>Kitchen</span>
-                                    <button class="ew-edit" type="button">Edit<span class="ew-sr-only"> service</span></button>
-                                </dd>
-                            </div>
-                            <div class="ew-summary-row">
-                                <dt class="ew-summary-term">Size</dt>
-                                <dd class="ew-summary-value">
-                                    <span>220 sq ft</span>
-                                    <button class="ew-edit" type="button">Edit<span class="ew-sr-only"> size</span></button>
-                                </dd>
-                            </div>
-                            <div class="ew-summary-row">
-                                <dt class="ew-summary-term">Finish</dt>
-                                <dd class="ew-summary-value">
-                                    <span>Premium</span>
-                                    <button class="ew-edit" type="button">Edit<span class="ew-sr-only"> finish</span></button>
-                                </dd>
-                            </div>
-                            <div class="ew-summary-row">
-                                <dt class="ew-summary-term">Extras</dt>
-                                <dd class="ew-summary-value">
-                                    <span>New flooring, Permit handling</span>
-                                    <button class="ew-edit" type="button">Edit<span class="ew-sr-only"> extras</span></button>
-                                </dd>
-                            </div>
-                            <div class="ew-summary-row">
-                                <dt class="ew-summary-term">Timeline</dt>
-                                <dd class="ew-summary-value">
-                                    <span>Standard (1–3 months)</span>
-                                    <button class="ew-edit" type="button">Edit<span class="ew-sr-only"> timeline</span></button>
-                                </dd>
-                            </div>
-                        </dl>
-
-                        <p class="ew-disclaimer">This is an estimate based on similar projects. Your exact price is confirmed after a free on-site visit.</p>
-
-                        <div class="ew-actions">
-                            <button class="ew-btn ew-btn-primary" type="button">
-                                Get my exact quote
-                                <svg class="ew-btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-                            </button>
-                            <button class="ew-btn ew-btn-secondary" type="button">Start over</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== Lead form ==================== -->
-        <section class="playground-screen" aria-label="Lead form">
-            <p class="playground-label">Lead form · with error and loading examples</p>
-
-            <div class="ew">
-                <header class="ew-header">
-                    <h2 class="ew-title">Estimate your project</h2>
-                    <p class="ew-subtitle">Answer five quick questions to get a ballpark price range.</p>
-                </header>
-
-                <div class="ew-body">
-                    <!-- Static UI: widget.js will handle validation and sending in a later epic. -->
-                    <form class="ew-form" action="#" method="post" aria-labelledby="ew-form-title">
-                        <div class="ew-step-head">
-                            <h3 class="ew-question" id="ew-form-title">Get your exact quote</h3>
-                            <p class="ew-helper">Leave your details and we'll call you to book a free on-site visit.</p>
-                        </div>
-
-                        <div class="ew-field">
-                            <label class="ew-label" for="ew-name">Name</label>
-                            <input class="ew-input" type="text" id="ew-name" name="name" autocomplete="name" required>
-                        </div>
-
-                        <div class="ew-form-row">
-                            <div class="ew-field">
-                                <label class="ew-label" for="ew-email">Email</label>
-                                <input class="ew-input" type="email" id="ew-email" name="email" autocomplete="email" spellcheck="false" placeholder="you@example.com" value="jordan@example" required aria-invalid="true" aria-describedby="ew-email-error">
-                                <p class="ew-error-text" id="ew-email-error">
-                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/></svg>
-                                    Enter a full email address, like you@example.com.
-                                </p>
-                            </div>
-
-                            <div class="ew-field">
-                                <label class="ew-label" for="ew-phone">Phone <span class="ew-optional">(optional)</span></label>
-                                <input class="ew-input" type="tel" id="ew-phone" name="phone" autocomplete="tel">
-                            </div>
-                        </div>
-
-                        <div class="ew-field">
-                            <label class="ew-label" for="ew-message">Message <span class="ew-optional">(optional)</span></label>
-                            <textarea class="ew-input ew-textarea" id="ew-message" name="message" rows="4" placeholder="Anything we should know? The age of your home, must-haves, timing."></textarea>
-                        </div>
-
-                        <label class="ew-consent">
-                            <input class="ew-sr-only" type="checkbox" name="consent" required>
-                            <span class="ew-check-box" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
-                            <span>I agree to be contacted about my project</span>
-                        </label>
-
-                        <div class="ew-actions">
-                            <button class="ew-btn ew-btn-primary" type="submit">Send request</button>
-
-                            <!-- Loading state example: shown while the request is sending. -->
-                            <button class="ew-btn ew-btn-primary ew-btn-loading" type="submit" disabled>
-                                <span class="ew-spinner" aria-hidden="true"></span>
-                                Sending…
-                            </button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== Success ==================== -->
-        <section class="playground-screen" aria-label="Success">
-            <p class="playground-label">Success</p>
-
-            <div class="ew">
-                <header class="ew-header">
-                    <h2 class="ew-title">Estimate your project</h2>
-                    <p class="ew-subtitle">Answer five quick questions to get a ballpark price range.</p>
-                </header>
-
-                <div class="ew-body">
-                    <div class="ew-success">
-                        <span class="ew-success-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-                        </span>
-
-                        <h3 class="ew-question">Thanks! We'll be in touch within one business day.</h3>
-
-                        <div class="ew-price-panel">
-                            <p class="ew-price-label">Your estimated range</p>
-                            <p class="ew-price"><span>$38,000</span> <span aria-hidden="true">–</span><span class="ew-sr-only">to</span> <span>$46,000</span></p>
-                        </div>
-
-                        <div class="ew-actions">
-                            <button class="ew-btn ew-btn-secondary" type="button">Back to site</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
+  <main class="playground">
+    <div class="intro">
+      <h1>Estimate widget playground</h1>
+      <p>Two live <code>&lt;estimate-widget&gt;</code> elements: the same component with two different configs and themes. Submitting only logs the lead to the browser console; nothing is sent.</p>
+      <p>Setup, config reference and events: <code>widget/README.md</code>.</p>
+    </div>
+
+    <div class="controls">
+      <label><input type="checkbox" id="fail-next"> Make the next submit fail (to see the error and retry)</label>
+    </div>
+
+    <div class="demos">
+      <section class="demo" aria-labelledby="demo-hearth-title">
+        <h2 id="demo-hearth-title">Hearth &amp; Beam Renovation</h2>
+        <p>JS config (<code>configs/hearth-and-beam.js</code>), default theme, USD.</p>
+        <estimate-widget class="demo-hearth" id="demo-hearth"></estimate-widget>
+      </section>
+
+      <section class="demo" aria-labelledby="demo-cleaning-title">
+        <h2 id="demo-cleaning-title">Fernhill Home Cleaning (fictional)</h2>
+        <p>JSON config (<code>config="configs/fernhill-cleaning.json"</code>), themed with tokens, GBP.</p>
+        <estimate-widget class="demo-cleaning" id="demo-cleaning" config="configs/fernhill-cleaning.json"></estimate-widget>
+      </section>
+    </div>
+
+    <section class="log" aria-labelledby="log-title">
+      <div class="log-head">
+        <h2 id="log-title">Events</h2>
+        <button type="button" id="clear-log">Clear</button>
+      </div>
+      <ol id="event-log" aria-live="off"></ol>
+    </section>
+  </main>
 </body>
 </html>

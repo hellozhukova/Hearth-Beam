@@ -2,10 +2,10 @@
  * Leads: pure filtering + rendering helpers.
  *
  * Nothing in this file knows where leads come from. Pass in an array of
- * lead objects (shape: see mock-leads.js / supabase/schema.sql) from any
- * source: mock data today, Supabase tomorrow.
+ * lead objects (shape: the Lead typedef in leads-data.js).
  */
 import { escapeHtml, formatDate, formatEstimate } from './utils.js';
+import { icon } from '../icons.js';
 
 export const STATUS_LABELS = {
   new: 'New',
@@ -50,6 +50,33 @@ export function statusPill(status) {
   const key = known ? status : 'unknown';
   const label = known ? STATUS_LABELS[status] : escapeHtml(status);
   return `<span class="pill pill--${key}">${label}</span>`;
+}
+
+/**
+ * Status dropdown styled like a pill. data-status-for ties every control for
+ * the same lead together (table row and detail panel).
+ * @param {{ id: string, name: string, status: string }} lead
+ */
+export function statusControl(lead) {
+  const known = isStatus(lead.status);
+  const options = Object.entries(STATUS_LABELS)
+    .map(([value, label]) => `<option value="${value}"${value === lead.status ? ' selected' : ''}>${label}</option>`)
+    .join('');
+  const unknown = known ? '' : `<option value="${escapeHtml(lead.status)}" selected disabled>${escapeHtml(lead.status)}</option>`;
+
+  return `
+    <span class="status-control status-control--${known ? lead.status : 'unknown'}">
+      <select class="status-select" data-status-for="${escapeHtml(lead.id)}" aria-label="Status for ${escapeHtml(lead.name)}">${unknown}${options}</select>
+      ${icon('chevronDown', 'icon status-control__icon')}
+    </span>`;
+}
+
+/** Point every status control of one lead at a new status. */
+export function syncStatusControls(root, id, status) {
+  root.querySelectorAll(`select[data-status-for="${CSS.escape(id)}"]`).forEach((select) => {
+    select.value = status;
+    select.closest('.status-control').className = `status-control status-control--${isStatus(status) ? status : 'unknown'}`;
+  });
 }
 
 export function serviceLabel(service) {
@@ -97,12 +124,12 @@ function rowMarkup(lead) {
     : '<span class="muted" aria-label="No phone">—</span>';
 
   return `
-    <tr>
+    <tr data-lead-id="${escapeHtml(lead.id)}">
       <th scope="row">
         <div class="lead-name">
           ${avatar(lead.name)}
           <span>
-            <span class="lead-name__text">${escapeHtml(lead.name)}</span>
+            <button class="lead-name__text lead-name__button" type="button" data-open-lead>${escapeHtml(lead.name)}</button>
             ${lead.notes ? `<span class="lead-name__note">${escapeHtml(lead.notes)}</span>` : ''}
           </span>
         </div>
@@ -111,7 +138,7 @@ function rowMarkup(lead) {
       <td class="nowrap">${phone}</td>
       <td>${serviceLabel(lead.service)}</td>
       <td class="num nowrap">${formatEstimate(lead.estimate_min, lead.estimate_max)}</td>
-      <td>${statusPill(lead.status)}</td>
+      <td>${statusControl(lead)}</td>
       <td class="nowrap"><time datetime="${escapeHtml(lead.created_at)}">${formatDate(lead.created_at)}</time></td>
     </tr>`;
 }

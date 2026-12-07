@@ -7,7 +7,7 @@ US design–build company that does kitchens, bathrooms, basements and home addi
 > leads are made up for portfolio purposes.
 
 Built with **vanilla HTML, CSS and JavaScript (ES modules)**: no frameworks, no build step.
-The staff portal uses **Supabase Auth** (email/password) loaded from a CDN.
+Leads and staff logins use **Supabase** (supabase-js loaded from a CDN).
 
 ---
 
@@ -22,8 +22,11 @@ The staff portal uses **Supabase Auth** (email/password) loaded from a CDN.
   keyboard-operable menu, accordion, before/after slider and lightbox (native `<dialog>`),
   plus alt text on every image.
 - **Mobile first:** fluid type with `clamp()`, and responsive grids down to 320px.
-- **Staff portal:** Supabase login, an auth guard on every page, a dashboard and a leads table with
-  search, status filter and empty states. Rendering is kept separate from the data source.
+- **Estimate widget:** an embeddable `<estimate-widget>` Web Component. Visitors answer a few
+  questions, get a price range and can request a quote, which is saved as a lead. Questions and
+  prices live in a config, so the same widget works for other businesses.
+- **Staff portal:** Supabase login, an auth guard on every page, a dashboard and a leads table on
+  live data with search, status filter, status changes and a detail panel per lead.
 
 ## Pages
 
@@ -31,7 +34,7 @@ The staff portal uses **Supabase Auth** (email/password) loaded from a CDN.
 
 | Page | What's on it |
 |---|---|
-| [`index.html`](index.html) | Hero, services overview, 4-step process, before/after featured projects, stats strip, testimonial, FAQ accordion, `#estimate` section with the estimate widget, CTA band |
+| [`index.html`](index.html) | Hero, services overview, 4-step process, before/after featured projects, stats strip, testimonial, FAQ accordion, `#estimate` section with the live estimate widget, CTA band |
 | [`services.html`](services.html) | A detailed block per service: what's included, phased timeline, starting price, image |
 | [`projects.html`](projects.html) | Filterable gallery (kitchen / bathroom / basement / addition) with a keyboard-friendly lightbox. Supports deep links like `projects.html?category=bathroom` |
 | [`contact.html`](contact.html) | Contact details, opening hours, illustrated map placeholder, static contact form |
@@ -41,8 +44,8 @@ The staff portal uses **Supabase Auth** (email/password) loaded from a CDN.
 | Page | What's on it |
 |---|---|
 | [`portal/login.html`](portal/login.html) | Email + password sign-in with Supabase Auth |
-| [`portal/dashboard.html`](portal/dashboard.html) | Welcome with the user's email, stat cards (new leads, in progress, won this month), pipeline by service, latest leads, recent activity |
-| [`portal/leads.html`](portal/leads.html) | Leads table (name, email, phone, service, estimate range, status pill, date) with search, status filter, URL-synced filters and empty states |
+| [`portal/dashboard.html`](portal/dashboard.html) | Welcome with the user's email, stat cards (new leads, in progress, won this month), pipeline by service, latest leads, recent website requests |
+| [`portal/leads.html`](portal/leads.html) | Leads table (name, email, phone, service, estimate range, status, date) with search, status filter and URL-synced filters. Change a lead's status from the table; click a lead to see its widget answers and message. Loading, empty and error states |
 
 ## Project structure
 
@@ -63,42 +66,56 @@ The staff portal uses **Supabase Auth** (email/password) loaded from a CDN.
 │   ├── accordion.js      FAQ accordion
 │   ├── compare.js        Before/after slider
 │   ├── gallery.js        Filters + lightbox
+│   ├── estimate-submit.js  Estimate widget → Supabase adapter (onSubmit)
 │   ├── supabase-config.js  Supabase URL + anon key (public by design, see below)
 │   └── portal/
 │       ├── supabase.js       Supabase client (supabase-js v2 via CDN)
 │       ├── auth-guard.js     requireAuth(), signOut()
-│       ├── portal-layout.js  Sidebar, top bar, logout
+│       ├── portal-layout.js  Sidebar, top bar, logout, nav badge
 │       ├── login.js
 │       ├── dashboard.js
-│       ├── leads.js          Leads page wiring (data source → table)
+│       ├── leads.js          Leads page: loading, filters, status changes, detail panel
+│       ├── leads-data.js     Supabase queries + readable labels for widget answers
 │       ├── leads-table.js    Pure filter + render helpers (no data source)
-│       ├── mock-leads.js     export const leads = [...]
-│       ├── mock-activity.js
+│       ├── lead-panel.js     Lead detail panel (<dialog>)
 │       └── utils.js          Escaping + formatters
 ├── assets/
 │   ├── images/           Placeholder JPGs + IMAGES.md (sizes and AI prompts)
 │   └── icons/            favicon.svg, logo.svg
 ├── portal/               login.html, dashboard.html, leads.html
-├── widget/
-│   ├── widget.css        Estimate widget styles (standalone, ew- prefix, own tokens)
-│   ├── widget.js         Estimate widget logic (empty for now)
-│   └── playground.html   Development page that shows every widget screen
+├── widget/               Embeddable estimate widget (see widget/README.md)
+│   ├── estimate-widget.js  <estimate-widget> Web Component
+│   ├── widget.css        Its styles, loaded into the shadow root
+│   ├── configs/          hearth-and-beam.js (this site), fernhill-cleaning.json (demo)
+│   ├── playground.html   Live demo: two businesses, two themes, event log
+│   └── README.md         Embedding, config reference, theming, events, adapters
 └── supabase/
-    └── schema.sql        leads table + Row Level Security policies
+    ├── schema.sql        leads table + Row Level Security (fresh setup)
+    └── migrations/
+        └── 002_lead_answers.sql  answers column for existing projects
 ```
 
 ## Estimate widget
 
-A standalone estimate widget for service-business websites: a visitor answers a few questions,
-sees a ballpark price range and leaves their contact details, which become a lead. Hearth & Beam
-is its first host, in the `#estimate` section of the home page.
+An embeddable estimate widget for service-business websites: a visitor answers a few questions,
+sees a price range and leaves their contact details, which become a lead. Hearth & Beam is its
+first host, in the `#estimate` section of the home page.
 
-- All widget code lives in [`widget/`](widget/). `widget.css` doesn't depend on any site
-  stylesheet: every class has the `ew-` prefix, and colors, radius, spacing and font come from
-  custom properties on the `.ew` root, so another site can restyle it by changing tokens only.
-- [`widget/playground.html`](widget/playground.html) is a development page that shows every
-  screen one below another. It isn't linked from the site; open
-  <http://localhost:8000/widget/playground.html> while the local server is running.
+- **One Web Component**, [`widget/estimate-widget.js`](widget/estimate-widget.js), with its CSS in
+  Shadow DOM so site styles can't break it. Theme it with `--ew-*` custom properties.
+- **Config-driven:** questions, options, icons, prices, currency and texts live in
+  [`widget/configs/hearth-and-beam.js`](widget/configs/hearth-and-beam.js). The prices are
+  fictional demo numbers.
+- **Doesn't know about Supabase:** it calls `onSubmit(lead)`. On this site that is
+  [`js/estimate-submit.js`](js/estimate-submit.js), which inserts the lead, its answers and the
+  estimate range into the `leads` table.
+- **Playground:** [`widget/playground.html`](widget/playground.html) runs the Hearth & Beam config
+  next to a fictional cleaning company with its own questions, theme and currency. Submissions are
+  only logged to the console. Open <http://localhost:8000/widget/playground.html> while the local
+  server runs.
+
+Full documentation (embedding, config reference, theming, events, writing an adapter):
+[`widget/README.md`](widget/README.md).
 
 ## Run locally
 
@@ -114,17 +131,23 @@ npx serve .
 
 Then open <http://localhost:8000>. The portal is at <http://localhost:8000/portal/login.html>.
 
-## Supabase setup (staff portal)
+## Supabase setup (leads + staff portal)
 
-The public site works without any setup. The portal needs a Supabase project for login.
+The public site works without any setup, except saving estimate requests. Leads and the portal
+need a Supabase project.
 
 1. **Create a project** at [supabase.com](https://supabase.com) (the free tier is fine).
 2. **Create the leads table.** Open **SQL Editor → New query**, paste the contents of
    [`supabase/schema.sql`](supabase/schema.sql) and click **Run**. This creates the `leads`
    table with Row Level Security enabled:
-   - `anon` (website visitors) can **insert** only
+   - `anon` (website visitors) can **insert** only, and can't set `id`, `created_at` or `status`
    - `authenticated` (signed-in staff) can **select** and **update**
    - nobody can delete through the API
+
+   **Project set up before the widget saved answers?** Run
+   [`supabase/migrations/002_lead_answers.sql`](supabase/migrations/002_lead_answers.sql) the same
+   way. It adds the `answers` column and lets visitors write it. Until then, the site still saves
+   leads, just without their answers.
 3. **Lock down sign-ups.** In **Authentication → Sign In / Providers**:
    - make sure **Email** is enabled
    - turn **off "Allow new users to sign up"**. RLS trusts any signed-in user, so only staff
@@ -142,7 +165,8 @@ The public site works without any setup. The portal needs a Supabase project for
 6. **Set allowed URLs** (optional, needed for password-reset emails). In
    **Authentication → URL Configuration**, set the Site URL to your deployed address, or
    `http://localhost:8000` while developing.
-7. Open `/portal/login.html` and sign in.
+7. Open `/portal/login.html` and sign in. Submit the estimate widget on the home page and the
+   lead appears in the portal.
 
 ### Why the key is committed
 
@@ -163,6 +187,10 @@ visitors. RLS is what actually protects the data.
 - The before/after slider is a native range input with `aria-valuetext`
 - The lightbox uses `<dialog>` with arrow-key navigation and backdrop click to close
 - Gallery filter results and lead search counts are announced through `aria-live`
+- Estimate widget: real radio, checkbox and range controls, focus moves to each new step's
+  heading, changes are announced, form errors are linked with `aria-describedby`, 44px targets
+  (details in [`widget/README.md`](widget/README.md#behaviour-and-accessibility))
+- The lead detail panel is a `<dialog>`: focus moves in, Escape closes it, focus returns to the lead
 - Lead data is HTML-escaped before rendering, since it comes from public form submissions
 
 ## Images
@@ -173,24 +201,9 @@ real image, drop it in with the same filename.
 
 ## Planned
 
-- **Estimate widget logic.** Every screen exists as static HTML and CSS (see
-  [Estimate widget](#estimate-widget)). Step switching, price calculation and sending leads
-  come next, in `widget/widget.js`.
-- **Connect leads to Supabase.** Replace the mock data source in `js/portal/leads.js` and
-  `js/portal/dashboard.js` (the `fetchLeads()` function) with:
-
-  ```js
-  import { supabase } from './supabase.js';
-
-  const { data, error } = await supabase
-    .from('leads')
-    .select('*')
-    .order('created_at', { ascending: false });
-  ```
-
-  Then save estimate-widget submissions with
-  `supabase.from('leads').insert({...})`. Don't chain `.select()`, because visitors can't read rows.
-- Lead detail view with status updates and notes
+- Status history (who changed what, when), so the dashboard's activity feed can show more than
+  new requests
+- Staff notes on a lead, kept separate from the visitor's message (`notes` currently holds the message)
 - Real map embed on the contact page, and a working contact form
 
 ## Credits
