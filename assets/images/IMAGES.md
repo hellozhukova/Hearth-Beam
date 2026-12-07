@@ -82,14 +82,14 @@ image actually shows. **Stock** = Unsplash photo (Unsplash License). **AI** = AI
 
 | File | Type | Source | Notes |
 |---|---|---|---|
-| `hero-kitchen.jpg` | Stock | Jakob Owens | A "Kinfolk" book on the counter is small but legible; it can't be cropped out of the portrait frame |
+| `hero-kitchen.jpg` | Stock | Jakob Owens | Book title on the counter blurred |
 | `og-image.jpg` | Stock | Zac Gudakov | 1200 × 630 crop of `project-maple-kitchen-after.jpg` |
 | `project-maple-kitchen-before.jpg` | AI | — | Same framing as the after photo |
 | `project-maple-kitchen-after.jpg` | Stock | Zac Gudakov | |
 | `project-oak-bath-before.jpg` | AI | — | Same framing as the after photo |
 | `project-oak-bath-after.jpg` | Stock | Lotus Design N Print | |
 | `project-cedar-basement-before.jpg` | AI | — | Same framing as the after photo |
-| `project-cedar-basement-after.jpg` | Stock | Franco Debartolo | Martini and whisky labels on the bar shelves can't be cropped without losing the bar |
+| `project-cedar-basement-after.jpg` | Stock | Franco Debartolo | Bottle and box labels blurred; framing unchanged, so it still lines up with the before |
 | `service-kitchen.jpg` | Stock | Decima Athens | Same photo as `gallery-kitchen-01`, different crop |
 | `service-bathroom.jpg` | Stock (3D render) | Murad Kerimli | Same image as `gallery-bathroom-03`, tighter crop |
 | `service-basement.jpg` | Stock | Point3D Commercial Imaging Ltd | Small washer/dryer logos, not legible at this size |
